@@ -476,6 +476,66 @@ $local_username = $_SESSION['email']; // Obtener el email del usuario desde la s
             .admin-dashboard .grid-item-body p {
                 overflow-wrap: anywhere;
             }
+
+            .admin-dashboard #Suscriptions .expired-trial-users-table {
+                display: block;
+                width: 100%;
+                min-width: 0 !important;
+                max-width: 100%;
+                overflow: visible;
+                border: 0;
+                white-space: normal;
+            }
+
+            .admin-dashboard #Suscriptions .expired-trial-users-table thead {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip: rect(0, 0, 0, 0);
+                white-space: nowrap;
+            }
+
+            .admin-dashboard #Suscriptions .expired-trial-users-table tbody,
+            .admin-dashboard #Suscriptions .expired-trial-users-table tbody tr,
+            .admin-dashboard #Suscriptions .expired-trial-users-table tbody td {
+                display: block;
+                width: 100%;
+            }
+
+            .admin-dashboard #Suscriptions .expired-trial-users-table tbody tr {
+                display: block !important;
+                margin-bottom: 12px;
+                overflow: hidden;
+                border: 1px solid #dee2e6;
+                border-radius: 8px;
+                background: #fff;
+            }
+
+            .admin-dashboard #Suscriptions .expired-trial-users-table tbody tr[style*="display: none"] {
+                display: none !important;
+            }
+
+            .admin-dashboard #Suscriptions .expired-trial-users-table tbody td {
+                padding: 10px 12px;
+                border-bottom: 1px solid #eee;
+                text-align: left !important;
+                overflow-wrap: anywhere;
+                word-break: break-word;
+            }
+
+            .admin-dashboard #Suscriptions .expired-trial-users-table tbody td::before {
+                display: block;
+                margin-bottom: 4px;
+                content: attr(data-label);
+                color: #032642;
+                font-weight: 700;
+                line-height: 1.3;
+            }
+
+            .admin-dashboard #Suscriptions .expired-trial-users-table tbody td:last-child {
+                border-bottom: 0;
+            }
         }
     </style>
     <script src="Popper/popper.min.js"></script>
@@ -722,7 +782,7 @@ $local_username = $_SESSION['email']; // Obtener el email del usuario desde la s
                                                 <br>
                                                 <center style="width: 90%;"><?php include("searchvisits.php") ?></center> <!-- Incluir el buscador -->
                                     </div> 
-                                        <table id="inactiveUsersTable" border="1" cellpadding="5" cellspacing="0" class="user-table">
+                                        <table id="inactiveUsersTable" border="1" cellpadding="5" cellspacing="0" class="user-table expired-trial-users-table">
                                                 <thead>
                                                     <tr>
                                                         <th>Nombre</th>
@@ -737,24 +797,25 @@ $local_username = $_SESSION['email']; // Obtener el email del usuario desde la s
                                                 <tbody>
                                                     <?php
                                                     // Consulta SQL
-                                                    $sql = "SELECT id, name, lastname, username, active, suscriptionactive, suscriptionkind FROM videotips_app_access_list where active = 0 and suscriptionactive = 0 and (suscriptionkind = 'Trial' or suscriptionkind = 'De Pago')";
+                                                    $sql = "SELECT id, name, lastname, username, active, suscriptionactive, suscriptionkind FROM videotips_app_access_list WHERE suscriptionkind = 'Vencida' AND suscriptionpayed = 0 AND suscriptionactive = 0 AND trialdaysleft >= 30 ORDER BY trialdaysleft ASC";
                                                     $result = $conn->query($sql);
                                                     // Mostrar los resultados en la tabla
                                                     if ($result->num_rows > 0) {
                                                         // Iterar a través de los resultados y mostrarlos en la tabla
                                                         while ($row = $result->fetch_assoc()) {
                                                             echo "<tr>";
-                                                            echo "<td>" . $row['name'] . "</td>";
-                                                            echo "<td>" . $row['lastname'] . "</td>";
-                                                            echo "<td><a href='mailto:" . $row["username"] . "'>" . $row["username"] . "</a></td>";
-                                                            echo "<td>" . ($row['active'] ? 'Sí' : 'No') . "</td>";
-                                                            echo "<td>" . ($row['suscriptionactive'] ? 'Sí' : 'No'). "</td>";
-                                                            echo "<td>" . $row['suscriptionkind'] . "</td>";
-                                                            echo '<td><a href="edittrial.php?id=' . $row['id'] . '" class="btn btn-secondary"><i class="fas fa-marker"></i></a></td>';
+                                                            $username = htmlspecialchars((string) $row['username'], ENT_QUOTES, 'UTF-8');
+                                                            echo "<td data-admin-mobile-label='Nombre'>" . htmlspecialchars((string) $row['name'], ENT_QUOTES, 'UTF-8') . "</td>";
+                                                            echo "<td data-admin-mobile-label='Apellido'>" . htmlspecialchars((string) $row['lastname'], ENT_QUOTES, 'UTF-8') . "</td>";
+                                                            echo "<td data-admin-mobile-label='Usuario'><a href='mailto:" . $username . "'>" . $username . "</a></td>";
+                                                            echo "<td data-admin-mobile-label='Usuario Activo'>" . ($row['active'] ? 'Sí' : 'No') . "</td>";
+                                                            echo "<td data-admin-mobile-label='Suscripción Activa'>" . ($row['suscriptionactive'] ? 'Sí' : 'No') . "</td>";
+                                                            echo "<td data-admin-mobile-label='Tipo de Suscripción'>" . htmlspecialchars((string) $row['suscriptionkind'], ENT_QUOTES, 'UTF-8') . "</td>";
+                                                            echo '<td data-admin-mobile-label="Modificar"><a href="edittrial.php?id=' . (int) $row['id'] . '" class="btn btn-secondary"><i class="fas fa-marker"></i><span class="visually-hidden">Modificar</span></a></td>';
                                                             echo "</tr>";
                                                             }   
                                                         } else {
-                                                    echo "<tr><td colspan='7'>No hay usuarios activos</td></tr>";
+                                                    echo "<tr><td colspan='7'>No hay usuarios con Trial vencido para contactar</td></tr>";
                                                     }
                                                 ?>
                                                 </tbody>
@@ -916,6 +977,7 @@ $local_username = $_SESSION['email']; // Obtener el email del usuario desde la s
                 'Días Corridos': 'Elapsed Days',
                 'No se encontraron resultados': 'No results found',
                 'No hay usuarios activos': 'There are no active users',
+                'No hay usuarios con Trial vencido para contactar': 'There are no users with an expired trial to contact',
                 'Sí': 'Yes',
                 'No': 'No',
                 'Trial': 'Trial',
@@ -984,6 +1046,7 @@ $local_username = $_SESSION['email']; // Obtener el email del usuario desde la s
                 'Días Corridos': 'Dias decorridos',
                 'No se encontraron resultados': 'Nenhum resultado encontrado',
                 'No hay usuarios activos': 'Não há usuários ativos',
+                'No hay usuarios con Trial vencido para contactar': 'Não há usuários com o período de teste expirado para contatar',
                 'Sí': 'Sim',
                 'No': 'Não',
                 'Trial': 'Teste',
@@ -1018,6 +1081,11 @@ $local_username = $_SESSION['email']; // Obtener el email del usuario desde la s
                 const source = element.dataset.adminSource || element.textContent.trim();
                 element.dataset.adminSource = source;
                 element.textContent = translations[source] || source;
+            });
+
+            document.querySelectorAll('[data-admin-mobile-label]').forEach(element => {
+                const source = element.dataset.adminMobileLabel;
+                element.dataset.label = translations[source] || source;
             });
 
             const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
