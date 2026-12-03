@@ -161,19 +161,19 @@ include "db_connection1.php";
                 width: 100%;
             }
 
-            #edit-record-table,
-            #edit-record-table tbody,
-            #edit-record-table tr,
-            #edit-record-table td {
+            .edit-record-table,
+            .edit-record-table tbody,
+            .edit-record-table tr,
+            .edit-record-table td {
                 display: block;
                 width: 100%;
             }
 
-            #edit-record-table {
+            .edit-record-table {
                 border: 0;
             }
 
-            #edit-record-table thead {
+            .edit-record-table thead {
                 position: absolute;
                 width: 1px;
                 height: 1px;
@@ -182,7 +182,7 @@ include "db_connection1.php";
                 white-space: nowrap;
             }
 
-            #edit-record-table tr {
+            .edit-record-table tr {
                 margin-bottom: 12px;
                 overflow: hidden;
                 border: 1px solid #dee2e6;
@@ -190,7 +190,7 @@ include "db_connection1.php";
                 background: #fff;
             }
 
-            #edit-record-table td {
+            .edit-record-table td {
                 display: flex;
                 flex-direction: column;
                 align-items: stretch;
@@ -203,7 +203,7 @@ include "db_connection1.php";
                 word-break: break-word;
             }
 
-            #edit-record-table td::before {
+            .edit-record-table td::before {
                 display: block;
                 content: attr(data-label);
                 color: #032642;
@@ -211,7 +211,7 @@ include "db_connection1.php";
                 line-height: 1.3;
             }
 
-            #edit-record-table td:last-child {
+            .edit-record-table td:last-child {
                 border-bottom: 0;
             }
         }
