@@ -191,9 +191,10 @@ include "db_connection1.php";
             }
 
             #edit-record-table td {
-                display: grid;
-                grid-template-columns: minmax(7rem, 38%) minmax(0, 1fr);
-                gap: 8px;
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 4px;
                 width: 100% !important;
                 padding: 10px;
                 border-bottom: 1px solid #eee;
@@ -203,9 +204,11 @@ include "db_connection1.php";
             }
 
             #edit-record-table td::before {
+                display: block;
                 content: attr(data-label);
                 color: #032642;
                 font-weight: 700;
+                line-height: 1.3;
             }
 
             #edit-record-table td:last-child {
