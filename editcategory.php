@@ -23,6 +23,7 @@ include "db_connection1.php";
 				categoryPlaceholder: "Categoría",
 				subcategoryPlaceholder: "Subcategoría",
 				update: "Actualizar",
+				cancel: "Cancelar",
 				tableTitle: "Información de Categoría a Modificar",
 				sessionTimeoutTitle: "Mensaje",
 				sessionTimeoutText: "La sesión ha estado inactiva por más de 15 minutos. Debes iniciar sesión nuevamente.",
@@ -35,6 +36,7 @@ include "db_connection1.php";
 				categoryPlaceholder: "Category",
 				subcategoryPlaceholder: "Subcategory",
 				update: "Update",
+				cancel: "Cancel",
 				tableTitle: "Category Information to Edit",
 				sessionTimeoutTitle: "Message",
 				sessionTimeoutText: "Your session has been inactive for more than 15 minutes. Please sign in again.",
@@ -47,6 +49,7 @@ include "db_connection1.php";
 				categoryPlaceholder: "Categoria",
 				subcategoryPlaceholder: "Subcategoria",
 				update: "Atualizar",
+				cancel: "Cancelar",
 				tableTitle: "Informações da Categoria para Editar",
 				sessionTimeoutTitle: "Mensagem",
 				sessionTimeoutText: "Sua sessão está inativa há mais de 15 minutos. Faça login novamente.",
@@ -75,6 +78,9 @@ include "db_connection1.php";
 			document.querySelectorAll("[data-edit-i18n-value]").forEach(element => {
 				element.value = translations[element.dataset.editI18nValue];
 			});
+			document.querySelectorAll("[data-edit-i18n-label]").forEach(element => {
+				element.dataset.label = translations[element.dataset.editI18nLabel];
+			});
 			document.documentElement.lang = language;
 		}
 
@@ -85,10 +91,130 @@ include "db_connection1.php";
 			}
 		});
 	</script>
+	<style>
+		#edit-category-actions {
+			display: flex;
+			justify-content: center;
+			gap: 12px;
+			width: 100%;
+		}
+
+		#edit-category-actions > * {
+			flex: 0 1 200px;
+			min-width: 180px;
+			text-align: center;
+		}
+
+		#edit-category-actions a {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			text-decoration: none;
+		}
+
+		@media (max-width: 767.98px) {
+			#edit-category-page {
+				padding-right: 12px !important;
+				padding-left: 12px !important;
+			}
+
+			#edit-category-page .card {
+				padding: 16px 12px;
+			}
+
+			#edit-category-page .edit-category-title,
+			#edit-category-page .edit-category-summary-title {
+				font-size: 1.4rem !important;
+			}
+
+			#edit-category-fields .form-group {
+				width: 100%;
+				margin-bottom: 12px;
+			}
+
+			#edit-category-fields .form-control {
+				width: 100%;
+				box-sizing: border-box;
+				font-size: 16px;
+				text-align: left !important;
+			}
+
+			#edit-category-actions input {
+				font-size: 16px;
+			}
+
+			#edit-category-actions {
+				flex-direction: column;
+				gap: 10px;
+			}
+
+			#edit-category-actions > * {
+				flex: none;
+				width: 100%;
+				min-width: 0;
+				min-height: 48px;
+				box-sizing: border-box;
+			}
+
+			.edit-category-summary,
+			.edit-category-summary tbody,
+			.edit-category-summary tr,
+			.edit-category-summary td {
+				display: block;
+				width: 100%;
+			}
+
+			.edit-category-summary {
+				border: 0;
+			}
+
+			.edit-category-summary thead {
+				position: absolute;
+				width: 1px;
+				height: 1px;
+				overflow: hidden;
+				clip: rect(0, 0, 0, 0);
+				white-space: nowrap;
+			}
+
+			.edit-category-summary tr {
+				margin-bottom: 12px;
+				overflow: hidden;
+				border: 1px solid #dee2e6;
+				border-radius: 8px;
+				background: #fff;
+			}
+
+			.edit-category-summary td {
+				display: flex;
+				flex-direction: column;
+				align-items: stretch;
+				gap: 4px;
+				width: 100% !important;
+				padding: 10px;
+				border-bottom: 1px solid #eee;
+				text-align: left !important;
+				overflow-wrap: anywhere;
+				word-break: break-word;
+			}
+
+			.edit-category-summary td::before {
+				display: block;
+				content: attr(data-label);
+				color: #032642;
+				font-weight: 700;
+				line-height: 1.3;
+			}
+
+			.edit-category-summary td:last-child {
+				border-bottom: 0;
+			}
+		}
+	</style>
 </head>
-<body id="bodyadminmodule"style="padding: 0%;>
-<div class="container-fluid p-0" >
-	<div class="row justify-content-start" style="padding: 0%; width: 100%;>
+<body id="bodyadminmodule">
+<div id="edit-category-page" class="container-fluid p-0">
+	<div class="row justify-content-start">
 		<div class="col-md-12">
 			 <?php 
 					/*$query = "select * from videotips_viodetipscategory1 where category = '$category' and username='$local_username'";*/
@@ -97,9 +223,9 @@ include "db_connection1.php";
 					$link = mysqli_fetch_array($result_link);
 			 ?>
 			<div class="card card-body">
-				<form text-align="center" action="updatecategory.php" method="POST"> 
-					<center><label for="title" class="col-form-label" style="color: black; font-size: 28px;"><strong data-edit-i18n="editTitle">Editar Categoría</strong></label></center>
-						<center><div class="row justify-content-center">	
+				<form id="edit-category-form" action="updatecategory.php" method="POST">
+					<center><label for="title" class="col-form-label edit-category-title" style="color: black; font-size: 28px;"><strong data-edit-i18n="editTitle">Editar Categoría</strong></label></center>
+						<div id="edit-category-fields" class="row justify-content-center">
 							<input type="hidden" name="id" value="<?php echo $link['id']; ?>">
 							<!--<div class="form-group col-md-4">
 								<label for="id" class="col-form-label" style="color: black;"><strong>Id</strong></label><br>	
@@ -113,18 +239,20 @@ include "db_connection1.php";
 								<label for="category" class="col-form-label" style="color: black;"><strong data-edit-i18n="subcategory">Subcategoría</strong></label><br>
 								<input id="category" class="form-control" style="text-align: center;" type="text" name="category" placeholder="Subcategoría" data-edit-i18n-placeholder="subcategoryPlaceholder" required autofocus value ="<?php echo $link['category'];?>"></input><br>
 							</div>
-							</div></center>					
-								<center><input id="save_link" type="submit" class="btn btn-success btn-block" name="update_category" value="Actualizar" data-edit-i18n-value="update"></input>
-								<!--<input id="save_link" type="submit" class="btn btn-success btn-block" name="logout" value="Borrar" formaction="deletecategory.php"></input></center><br>-->
-                 </form>
+							</div>
+						<div id="edit-category-actions">
+							<input id="save_link" type="submit" class="btn btn-success btn-block" name="update_category" value="Actualizar" data-edit-i18n-value="update">
+							<a href="addcategory.php" class="btn btn-success btn-block" data-edit-i18n="cancel">Cancelar</a>
+						</div>
+				</form>
 		    </div>
         </div>	
 		
 		<div class="col-md-12">
 			<br>
 			<div class="card card-body">
-					<table id="autosearch" class="display" font color="back">
-					<center><label for="maincategory" style="color: black; font-size: 28px;"><strong data-edit-i18n="tableTitle">Información de Categoría a Modificar</strong></label></center>
+					<center><label for="maincategory" class="edit-category-summary-title" style="color: black; font-size: 28px;"><strong data-edit-i18n="tableTitle">Información de Categoría a Modificar</strong></label></center>
+					<table id="autosearch" class="display edit-category-summary">
 						<thead id="tableswhite">
 							<tr>
 								<!--<th style="width: 33.33%;">ID</th>-->
@@ -140,9 +268,8 @@ include "db_connection1.php";
 							while($link = mysqli_fetch_array($result_link1)) { ?>
 							<tr>
 								<!--<td style="width: 33.33%;"><?php /*echo $link['id'] */?></td>-->
-								<td style="width: 50%;"><?php echo $link['maincategory'] ?></td>
-								<td style="width: 50%;"><?php echo $link['category'] ?></td>
-								</td>
+								<td style="width: 50%;" data-edit-i18n-label="category"><?php echo $link['maincategory'] ?></td>
+								<td style="width: 50%;" data-edit-i18n-label="subcategory"><?php echo $link['category'] ?></td>
 							</tr>
 							<?php }?>
 							</tbody>

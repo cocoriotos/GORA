@@ -74,6 +74,9 @@ include "db_connection1.php";
             document.querySelectorAll("[data-edit-i18n-value]").forEach(element => {
                 element.value = translations[element.dataset.editI18nValue];
             });
+            document.querySelectorAll("[data-edit-i18n-label]").forEach(element => {
+                element.dataset.label = translations[element.dataset.editI18nLabel];
+            });
             document.documentElement.lang = language;
         }
 
@@ -94,11 +97,129 @@ include "db_connection1.php";
             resize: none;
             field-sizing: content;
         }
+
+        #edit-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        #edit-actions > * {
+            flex: 1;
+            box-sizing: border-box;
+            margin: 0;
+            padding: 10px 0;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        #edit-actions a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        @media (max-width: 767.98px) {
+            #edit-page {
+                padding-right: 12px !important;
+                padding-left: 12px !important;
+            }
+
+            #edit-page .card {
+                padding: 16px 12px;
+            }
+
+            #edit-page .edit-title,
+            #edit-page .edit-table-title {
+                font-size: 1.4rem !important;
+            }
+
+            #edit-fields .form-group {
+                width: 100%;
+                margin-bottom: 12px;
+            }
+
+            #edit-fields .form-control {
+                width: 100%;
+                font-size: 16px;
+                text-align: left;
+            }
+
+            #edit-actions {
+                flex-direction: column;
+                max-width: none;
+                gap: 10px;
+            }
+
+            #edit-actions > * {
+                flex: none;
+                width: 100%;
+            }
+
+            .edit-record-table,
+            .edit-record-table tbody,
+            .edit-record-table tr,
+            .edit-record-table td {
+                display: block;
+                width: 100%;
+            }
+
+            .edit-record-table {
+                border: 0;
+            }
+
+            .edit-record-table thead {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip: rect(0, 0, 0, 0);
+                white-space: nowrap;
+            }
+
+            .edit-record-table tr {
+                margin-bottom: 12px;
+                overflow: hidden;
+                border: 1px solid #dee2e6;
+                border-radius: 8px;
+                background: #fff;
+            }
+
+            .edit-record-table td {
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 4px;
+                width: 100% !important;
+                padding: 10px;
+                border-bottom: 1px solid #eee;
+                text-align: left !important;
+                overflow-wrap: anywhere;
+                word-break: break-word;
+            }
+
+            .edit-record-table td::before {
+                display: block;
+                content: attr(data-label);
+                color: #032642;
+                font-weight: 700;
+                line-height: 1.3;
+            }
+
+            .edit-record-table td:last-child {
+                border-bottom: 0;
+            }
+        }
     </style>
 </head>
 
 <body id="bodyadminmodule">	
-    <div class="container-fluid p-0">
+    <div id="edit-page" class="container-fluid p-0">
         <div class="row justify-content-start">
             <div class="col-md-12">
                 <div class="card card-body">
@@ -107,10 +228,10 @@ include "db_connection1.php";
                     $result_link = mysqli_query($conn, $query);
                     $link = mysqli_fetch_array($result_link);
                     ?>
-                    <form text-align="center" action="updatelinks.php" method="POST"> 
-                        <center><label for="title" class="col-form-label" style="color: black; font-size: 28px;"><strong data-edit-i18n="editTitle">Editar Enlace</strong></label></center>
+                    <form id="edit-link-form" text-align="center" action="updatelinks.php" method="POST">
+                        <center><label for="title" class="col-form-label edit-title" style="color: black; font-size: 28px;"><strong data-edit-i18n="editTitle">Editar Enlace</strong></label></center>
                         <center>
-                            <div class="row justify-content-center">
+                            <div id="edit-fields" class="row justify-content-center">
                                 <input type="hidden" name="id" value="<?php echo $link['id']; ?>">
                                 <!--<div class="form-group col-md-2">
                                     <label for="id" class="col-form-label" style="color: black;"><strong>Id</strong></label><br>	
@@ -167,9 +288,9 @@ include "db_connection1.php";
                             </div>
                         </center>
                         <center>
-                            <div style="display: flex; justify-content: center; gap: 15px; max-width: 400px; margin: 0 auto;">
-                                <input id="save_link" type="submit" class="btn btn-success" name="update_link" value="Actualizar" data-edit-i18n-value="update" style="flex: 1; font-size: 16px; line-height: 1.5; padding: 10px 0; margin: 0; box-sizing: border-box;">
-                                <a href="videolinkadminmodule.php" class="btn btn-success" data-edit-i18n="cancel" style="flex: 1; font-size: 16px; line-height: 1.5; padding: 10px 0; margin: 0; box-sizing: border-box; text-decoration: none; text-align: center; display: inline-flex; align-items: center; justify-content: center;">Cancelar</a>
+                            <div id="edit-actions">
+                                <input id="save_link" type="submit" class="btn btn-success" name="update_link" value="Actualizar" data-edit-i18n-value="update">
+                                <a href="videolinkadminmodule.php" class="btn btn-success" data-edit-i18n="cancel">Cancelar</a>
                             </div>
                         </center><br>
                     </form>
@@ -179,8 +300,8 @@ include "db_connection1.php";
             <div class="col-md-12">
                 <br>
                 <div class="card card-body">
-                        <table id="autosearch" class="display" font color="back">
-                            <center><label for="maincategory"  style="color: black; font-size: 28px;"><strong data-edit-i18n="tableTitle">Información de Enlace a Modificar</strong></label></center>
+                        <center><label for="maincategory" class="edit-table-title" style="color: black; font-size: 28px;"><strong data-edit-i18n="tableTitle">Información de Enlace a Modificar</strong></label></center>
+                        <table id="autosearch" class="display edit-record-table" font color="back">
                             <thead id="tableswhite">
                                 <tr>
                                     <!--<th>ID</th>-->
@@ -199,12 +320,12 @@ include "db_connection1.php";
                                 while ($link = mysqli_fetch_array($result_link1)) { ?>
                                     <tr>
                                         <!--<td align="center"><?php /*echo $link['id']; */?></td>-->
-                                        <td align="left" style="width: 16.66%;"><?php echo $link['videolink']; ?></td>
-                                        <td align="center" style="width: 16.66%;"><?php echo $link['maincategory']; ?></td>
-                                        <td align="center" style="width: 16.66%;"><?php echo $link['category']; ?></td>
-                                        <td align="center" style="width: 16.66%;"><?php echo $link['proforpers']; ?></td>
-                                        <td align="center" style="width: 16.66%;"><?php echo $link['creationdate']; ?></td>
-                                        <td align="left" style="width: 16.66%;"><?php echo $link['content']; ?></td>
+                                        <td align="left" style="width: 16.66%;" data-edit-i18n-label="link"><?php echo $link['videolink']; ?></td>
+                                        <td align="center" style="width: 16.66%;" data-edit-i18n-label="category"><?php echo $link['maincategory']; ?></td>
+                                        <td align="center" style="width: 16.66%;" data-edit-i18n-label="subcategory"><?php echo $link['category']; ?></td>
+                                        <td align="center" style="width: 16.66%;" data-edit-i18n-label="content"><?php echo $link['proforpers']; ?></td>
+                                        <td align="center" style="width: 16.66%;" data-edit-i18n-label="creationDate"><?php echo $link['creationdate']; ?></td>
+                                        <td align="left" style="width: 16.66%;" data-edit-i18n-label="description"><?php echo $link['content']; ?></td>
                                     </tr>
                                 <?php } ?>
                             </tbody>
