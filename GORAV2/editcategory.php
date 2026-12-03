@@ -23,6 +23,7 @@ include "db_connection1.php";
 				categoryPlaceholder: "Categoría",
 				subcategoryPlaceholder: "Subcategoría",
 				update: "Actualizar",
+				cancel: "Cancelar",
 				tableTitle: "Información de Categoría a Modificar",
 				sessionTimeoutTitle: "Mensaje",
 				sessionTimeoutText: "La sesión ha estado inactiva por más de 15 minutos. Debes iniciar sesión nuevamente.",
@@ -35,6 +36,7 @@ include "db_connection1.php";
 				categoryPlaceholder: "Category",
 				subcategoryPlaceholder: "Subcategory",
 				update: "Update",
+				cancel: "Cancel",
 				tableTitle: "Category Information to Edit",
 				sessionTimeoutTitle: "Message",
 				sessionTimeoutText: "Your session has been inactive for more than 15 minutes. Please sign in again.",
@@ -47,6 +49,7 @@ include "db_connection1.php";
 				categoryPlaceholder: "Categoria",
 				subcategoryPlaceholder: "Subcategoria",
 				update: "Atualizar",
+				cancel: "Cancelar",
 				tableTitle: "Informações da Categoria para Editar",
 				sessionTimeoutTitle: "Mensagem",
 				sessionTimeoutText: "Sua sessão está inativa há mais de 15 minutos. Faça login novamente.",
@@ -92,11 +95,21 @@ include "db_connection1.php";
 		#edit-category-actions {
 			display: flex;
 			justify-content: center;
+			gap: 12px;
 			width: 100%;
 		}
 
-		#edit-category-actions input {
+		#edit-category-actions > * {
+			flex: 0 1 200px;
 			min-width: 180px;
+			text-align: center;
+		}
+
+		#edit-category-actions a {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			text-decoration: none;
 		}
 
 		@media (max-width: 767.98px) {
@@ -127,9 +140,20 @@ include "db_connection1.php";
 			}
 
 			#edit-category-actions input {
-				width: 100%;
-				min-height: 48px;
 				font-size: 16px;
+			}
+
+			#edit-category-actions {
+				flex-direction: column;
+				gap: 10px;
+			}
+
+			#edit-category-actions > * {
+				flex: none;
+				width: 100%;
+				min-width: 0;
+				min-height: 48px;
+				box-sizing: border-box;
 			}
 
 			.edit-category-summary,
@@ -218,6 +242,7 @@ include "db_connection1.php";
 							</div>
 						<div id="edit-category-actions">
 							<input id="save_link" type="submit" class="btn btn-success btn-block" name="update_category" value="Actualizar" data-edit-i18n-value="update">
+							<a href="addcategory.php" class="btn btn-success btn-block" data-edit-i18n="cancel">Cancelar</a>
 						</div>
 				</form>
 		    </div>
