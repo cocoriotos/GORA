@@ -460,6 +460,61 @@ $todayForPayment = goraSubscriptionToday()->format('Y-m-d');
         font-size: 16px;
       }
 
+      #bodyadminmodule .subscription-account-summary,
+      #bodyadminmodule .subscription-account-summary tbody,
+      #bodyadminmodule .subscription-account-summary tr,
+      #bodyadminmodule .subscription-account-summary td {
+        display: block;
+        width: 100%;
+      }
+
+      #bodyadminmodule .subscription-account-summary {
+        overflow: visible;
+        border: 0;
+        white-space: normal;
+      }
+
+      #bodyadminmodule .subscription-account-summary thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+      }
+
+      #bodyadminmodule .subscription-account-summary tr {
+        margin-bottom: 12px;
+        overflow: hidden;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        background: #fff;
+      }
+
+      #bodyadminmodule .subscription-account-summary td {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        width: 100% !important;
+        padding: 10px 12px;
+        border-bottom: 1px solid #eee;
+        text-align: left !important;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+
+      #bodyadminmodule .subscription-account-summary td::before {
+        display: block;
+        content: attr(data-label);
+        color: #032642;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+
+      #bodyadminmodule .subscription-account-summary td:last-child {
+        border-bottom: 0;
+      }
+
       .subscription-workspace input[type="button"] {
         width: 100%;
         min-height: 48px;
@@ -812,7 +867,7 @@ $todayForPayment = goraSubscriptionToday()->format('Y-m-d');
 				<div class="card card-body">
 				<center><label for="description" class="col-form-label" style="color: black; font-size: 28px;"><strong> Resúmen de tu estado de cuenta </strong></label></center>
 
-              <table id="autosearch" class="display" font color="back">
+              <table id="autosearch" class="display subscription-account-summary">
                   <thead id="tableswhite">
                   <tr>
                     <th>Usuario</th>
@@ -838,13 +893,13 @@ $todayForPayment = goraSubscriptionToday()->format('Y-m-d');
                     $accountResult = $accountStmt->get_result();
                     while ($links = $accountResult->fetch_assoc()) { ?>
                     <tr>
-                      <td align="center"><?php echo htmlspecialchars($links['username'], ENT_QUOTES, 'UTF-8'); ?></td>
-                      <td align="center"><?php echo (int) $links['active']; ?></td>
-                      <td align="center"><?php echo htmlspecialchars((string) $links['lastsuscriptionpaymentdate'], ENT_QUOTES, 'UTF-8'); ?></td>
-                      <td align="center"><?php echo htmlspecialchars((string) $links['registrationdate'], ENT_QUOTES, 'UTF-8'); ?></td>
-                      <td align="center"><?php echo htmlspecialchars($links['suscriptionkind'], ENT_QUOTES, 'UTF-8'); ?></td>
-                      <td align="center"><?php echo htmlspecialchars((string) $links['suscription_package'], ENT_QUOTES, 'UTF-8'); ?></td>
-                      <td align="center"><?php echo (int) $links['daystoenjoy']; ?></td>
+                      <td align="center" data-subscription-summary-label="Usuario"><?php echo htmlspecialchars($links['username'], ENT_QUOTES, 'UTF-8'); ?></td>
+                      <td align="center" data-subscription-summary-label="Activa"><?php echo (int) $links['active']; ?></td>
+                      <td align="center" data-subscription-summary-label="Fecha Pago"><?php echo htmlspecialchars((string) $links['lastsuscriptionpaymentdate'], ENT_QUOTES, 'UTF-8'); ?></td>
+                      <td align="center" data-subscription-summary-label="Fecha Registro"><?php echo htmlspecialchars((string) $links['registrationdate'], ENT_QUOTES, 'UTF-8'); ?></td>
+                      <td align="center" data-subscription-summary-label="Suscripcion"><?php echo htmlspecialchars($links['suscriptionkind'], ENT_QUOTES, 'UTF-8'); ?></td>
+                      <td align="center" data-subscription-summary-label="Paquete"><?php echo htmlspecialchars((string) $links['suscription_package'], ENT_QUOTES, 'UTF-8'); ?></td>
+                      <td align="center" data-subscription-summary-label="Días de acceso restantes"><?php echo (int) $links['daystoenjoy']; ?></td>
                     </tr>
                     <?php }
                     $accountStmt->close(); ?>
@@ -1071,6 +1126,10 @@ $todayForPayment = goraSubscriptionToday()->format('Y-m-d');
       const source = element.dataset.subscriptionSource || element.textContent.trim();
       element.dataset.subscriptionSource = source;
       element.textContent = subscriptionTranslations[language]?.[key] || source;
+    });
+
+    document.querySelectorAll('[data-subscription-summary-label]').forEach(element => {
+      element.dataset.label = subscriptionTranslation(element.dataset.subscriptionSummaryLabel, language);
     });
 
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
