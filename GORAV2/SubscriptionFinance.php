@@ -570,8 +570,19 @@ $statusLabels = ['pending' => 'Pendiente', 'paid' => 'Pagado', 'not_applicable' 
         .finance-note { color: #526676; font-size: .9rem; }
         .finance-filter { display: flex !important; flex-wrap: wrap; align-items: end; gap: 12px !important; }
         .finance-filter label { flex: 1 1 190px; }
-        .finance-summary { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
-        .finance-summary span { padding: 10px 14px; border-radius: 10px; background: #eaf2f7; font-weight: 700; }
+        .finance-summary { display: flex; flex-direction: column; align-items: stretch; gap: 12px; margin-top: 16px; }
+        .finance-summary > span {
+            display: block;
+            box-sizing: border-box;
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: #eaf2f7;
+            font-weight: 700;
+            line-height: 1.4;
+            overflow-wrap: anywhere;
+        }
+        .finance-summary > span > span { padding: 0; border-radius: 0; background: transparent; }
         .finance-table-wrap { overflow-x: auto; margin-top: 14px; }
         .finance-table { width: 100%; border-collapse: collapse; white-space: nowrap; }
         .finance-table th, .finance-table td { padding: 10px; border-bottom: 1px solid #e2e8ee; text-align: left; vertical-align: middle; }
@@ -605,8 +616,6 @@ $statusLabels = ['pending' => 'Pendiente', 'paid' => 'Pagado', 'not_applicable' 
                 width: 100%;
                 box-sizing: border-box;
             }
-            .finance-summary { align-items: stretch; flex-direction: column; }
-            .finance-summary span { box-sizing: border-box; width: 100%; }
             .finance-table-wrap { overflow: visible; }
             .finance-table {
                 display: block;
