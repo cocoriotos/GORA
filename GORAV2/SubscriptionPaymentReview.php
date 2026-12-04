@@ -326,6 +326,8 @@ foreach ($sellerOptions as $sellerOption) {
         .actions { min-width: 220px; display: grid; gap: 8px; }
         @media (max-width: 700px) {
             body { padding: 12px; }
+            .review-header { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+            .review-header .review-link { display: block; width: 100%; box-sizing: border-box; text-align: center; }
             .recent-reports-wrap { overflow: visible; }
             .recent-reports-table,
             .recent-reports-table tbody,
@@ -380,7 +382,7 @@ foreach ($sellerOptions as $sellerOption) {
 </head>
 <body>
 <main>
-    <header>
+    <header class="review-header">
         <h1>Revisión de reportes de pago</h1>
         <a class="review-link" href="SubscriptionFinance.php">Volver a control financiero</a>
         <a class="review-link" href="AppMgmt.php?section=Administration">Administración</a>
