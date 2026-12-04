@@ -324,12 +324,65 @@ foreach ($sellerOptions as $sellerOption) {
         th, td { padding: 10px; border: 1px solid #d5dfe3; text-align: left; vertical-align: top; }
         th { background: #032642; color: #fff; }
         .actions { min-width: 220px; display: grid; gap: 8px; }
-        @media (max-width: 700px) { body { padding: 12px; } }
+        @media (max-width: 700px) {
+            body { padding: 12px; }
+            .review-header { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+            .review-header .review-link { display: block; width: 100%; box-sizing: border-box; text-align: center; }
+            .recent-reports-wrap { overflow: visible; }
+            .recent-reports-table,
+            .recent-reports-table tbody,
+            .recent-reports-table tbody tr,
+            .recent-reports-table tbody td {
+                display: block;
+                width: 100%;
+                box-sizing: border-box;
+            }
+            .recent-reports-table { border-collapse: separate; background: transparent; }
+            .recent-reports-table thead {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip: rect(0, 0, 0, 0);
+                white-space: nowrap;
+            }
+            .recent-reports-table tbody tr {
+                margin: 0 0 14px;
+                overflow: hidden;
+                border: 1px solid #d5dfe3;
+                border-radius: 10px;
+                background: #fff;
+            }
+            .recent-reports-table tbody td {
+                padding: 10px 12px;
+                border: 0;
+                border-bottom: 1px solid #e6ecef;
+                overflow-wrap: anywhere;
+                word-break: break-word;
+            }
+            .recent-reports-table tbody td[data-mobile-label]::before {
+                display: block;
+                margin-bottom: 4px;
+                color: #032642;
+                font-weight: 700;
+                content: attr(data-mobile-label);
+            }
+            .recent-reports-table tbody td[colspan]::before { content: none; }
+            .recent-reports-table tbody td:last-child { border-bottom: 0; }
+            .recent-reports-table .actions { min-width: 0; width: 100%; }
+            .recent-reports-table .actions button,
+            .recent-reports-table .actions select,
+            .recent-reports-table .actions textarea {
+                width: 100%;
+                min-width: 0;
+                box-sizing: border-box;
+            }
+        }
     </style>
 </head>
 <body>
 <main>
-    <header>
+    <header class="review-header">
         <h1>Revisión de reportes de pago</h1>
         <a class="review-link" href="SubscriptionFinance.php">Volver a control financiero</a>
         <a class="review-link" href="AppMgmt.php?section=Administration">Administración</a>
@@ -367,8 +420,8 @@ foreach ($sellerOptions as $sellerOption) {
 
     <section class="review-card">
         <h2>Reportes recientes</h2>
-        <div class="table-wrap">
-            <table>
+        <div class="table-wrap recent-reports-wrap">
+            <table class="recent-reports-table">
                 <thead><tr>
                     <th>Fecha de reporte</th><th>Usuario</th><th>Plan</th><th>Pago</th>
                     <th>Referencia</th><th>Comprobante</th><th>Estado / revisión</th><th>Acción</th>
@@ -378,10 +431,10 @@ foreach ($sellerOptions as $sellerOption) {
                     <tr><td colspan="8">No hay reportes de pago.</td></tr>
                 <?php else: foreach ($requests as $request): ?>
                     <tr>
-                        <td><?php echo subscriptionReviewEscape($request['created_at']); ?><br>Pago: <?php echo subscriptionReviewEscape($request['payment_date']); ?></td>
-                        <td><?php echo subscriptionReviewEscape($request['username']); ?></td>
-                        <td><?php echo subscriptionReviewEscape($request['package_name']); ?></td>
-                        <td>
+                        <td data-mobile-label="Fecha de reporte"><?php echo subscriptionReviewEscape($request['created_at']); ?><br>Pago: <?php echo subscriptionReviewEscape($request['payment_date']); ?></td>
+                        <td data-mobile-label="Usuario"><?php echo subscriptionReviewEscape($request['username']); ?></td>
+                        <td data-mobile-label="Plan"><?php echo subscriptionReviewEscape($request['package_name']); ?></td>
+                        <td data-mobile-label="Pago">
                             <?php echo subscriptionReviewEscape($request['payment_method']); ?><br>
                             Reportado: <?php echo subscriptionReviewEscape($request['currency']); ?> <?php echo goraFormatSubscriptionMoney($request['amount_paid'], $request['currency']); ?><br>
                             Precio COP: COP <?php echo goraFormatSubscriptionMoney($request['price_cop'], 'COP'); ?><br>
@@ -391,9 +444,9 @@ foreach ($sellerOptions as $sellerOption) {
                                 Comisión: <?php echo number_format((float) $request['paypal_fee_percent'], 2, '.', ''); ?>% + USD <?php echo goraFormatSubscriptionMoney($request['paypal_fixed_fee_usd'], 'USD'); ?>
                             <?php endif; ?>
                         </td>
-                        <td><?php echo subscriptionReviewEscape($request['payment_reference'] ?? '—'); ?></td>
-                        <td><a href="SubscriptionPaymentProof.php?id=<?php echo (int) $request['request_id']; ?>" target="_blank" rel="noopener">Ver comprobante</a></td>
-                        <td>
+                        <td data-mobile-label="Referencia"><?php echo subscriptionReviewEscape($request['payment_reference'] ?? '—'); ?></td>
+                        <td data-mobile-label="Comprobante"><a href="SubscriptionPaymentProof.php?id=<?php echo (int) $request['request_id']; ?>" target="_blank" rel="noopener">Ver comprobante</a></td>
+                        <td data-mobile-label="Estado / revisión">
                             <?php echo subscriptionReviewEscape($request['status']); ?>
                             <?php if ($request['reviewed_by']): ?>
                                 <br><?php echo subscriptionReviewEscape($request['reviewed_by']); ?> — <?php echo subscriptionReviewEscape($request['reviewed_at']); ?>
@@ -402,7 +455,7 @@ foreach ($sellerOptions as $sellerOption) {
                                 <br>Motivo: <?php echo subscriptionReviewEscape($request['rejection_reason']); ?>
                             <?php endif; ?>
                         </td>
-                        <td>
+                        <td data-mobile-label="Acción">
                             <?php if ($request['status'] === 'pending'): ?>
                                 <form method="post" class="actions">
                                     <input type="hidden" name="csrf_token" value="<?php echo subscriptionReviewEscape($csrfToken); ?>">
