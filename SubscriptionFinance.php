@@ -570,8 +570,19 @@ $statusLabels = ['pending' => 'Pendiente', 'paid' => 'Pagado', 'not_applicable' 
         .finance-note { color: #526676; font-size: .9rem; }
         .finance-filter { display: flex !important; flex-wrap: wrap; align-items: end; gap: 12px !important; }
         .finance-filter label { flex: 1 1 190px; }
-        .finance-summary { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
-        .finance-summary span { padding: 10px 14px; border-radius: 10px; background: #eaf2f7; font-weight: 700; }
+        .finance-summary { display: flex; flex-direction: column; align-items: stretch; gap: 12px; margin-top: 16px; }
+        .finance-summary > span {
+            display: block;
+            box-sizing: border-box;
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: #eaf2f7;
+            font-weight: 700;
+            line-height: 1.4;
+            overflow-wrap: anywhere;
+        }
+        .finance-summary > span > span { padding: 0; border-radius: 0; background: transparent; }
         .finance-table-wrap { overflow-x: auto; margin-top: 14px; }
         .finance-table { width: 100%; border-collapse: collapse; white-space: nowrap; }
         .finance-table th, .finance-table td { padding: 10px; border-bottom: 1px solid #e2e8ee; text-align: left; vertical-align: middle; }
@@ -590,6 +601,69 @@ $statusLabels = ['pending' => 'Pendiente', 'paid' => 'Pagado', 'not_applicable' 
             .finance-header, .finance-card { padding: 16px; }
             .finance-header { align-items: flex-start; flex-direction: column; }
             .finance-table td form { align-items: stretch; flex-direction: column; }
+            .finance-toolbar { align-items: stretch; flex-direction: column; }
+            .finance-toolbar form, .finance-filter {
+                align-items: stretch;
+                flex-direction: column;
+                width: 100%;
+            }
+            .finance-filter label {
+                flex: none;
+                width: 100%;
+                min-width: 0;
+            }
+            .finance-filter input, .finance-filter select, .finance-filter button {
+                width: 100%;
+                box-sizing: border-box;
+            }
+            .finance-table-wrap { overflow: visible; }
+            .finance-table {
+                display: block;
+                width: 100%;
+                min-width: 0;
+                table-layout: fixed;
+                white-space: normal;
+            }
+            .finance-table thead {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip: rect(0, 0, 0, 0);
+                white-space: nowrap;
+            }
+            .finance-table tbody, .finance-table tbody tr, .finance-table tbody td {
+                display: block;
+                width: 100%;
+            }
+            .finance-table tbody tr {
+                margin-bottom: 12px;
+                overflow: hidden;
+                border: 1px solid #dee2e6;
+                border-radius: 8px;
+                background: #fff;
+            }
+            .finance-table tbody td {
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 4px;
+                box-sizing: border-box;
+                padding: 10px 12px;
+                border-bottom: 1px solid #eee;
+                text-align: left;
+                overflow-wrap: anywhere;
+                word-break: break-word;
+            }
+            .finance-table tbody td::before {
+                display: block;
+                content: attr(data-label);
+                color: #032642;
+                font-weight: 700;
+                line-height: 1.3;
+            }
+            .finance-table tbody td[colspan]::before { content: none; }
+            .finance-table tbody td:last-child { border-bottom: 0; }
         }
     </style>
 </head>
@@ -941,6 +1015,15 @@ function applyFinanceTranslations(language) {
     document.querySelectorAll('[data-finance-i18n-placeholder]').forEach(element => {
         const key = element.dataset.financeI18nPlaceholder;
         if (translations[key]) element.placeholder = translations[key];
+    });
+    document.querySelectorAll('.finance-table').forEach(table => {
+        const headers = Array.from(table.querySelectorAll('thead th'), header => header.textContent.trim());
+        table.querySelectorAll('tbody tr').forEach(row => {
+            row.querySelectorAll('td').forEach((cell, index) => {
+                if (cell.hasAttribute('colspan') || !headers[index]) return;
+                cell.dataset.label = headers[index];
+            });
+        });
     });
 }
 
