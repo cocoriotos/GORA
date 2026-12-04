@@ -477,7 +477,7 @@ $local_username = $_SESSION['email']; // Obtener el email del usuario desde la s
                 overflow-wrap: anywhere;
             }
 
-            .admin-dashboard #Suscriptions .expired-trial-users-table {
+            .admin-dashboard .mobile-user-card-table {
                 display: block;
                 width: 100%;
                 min-width: 0 !important;
@@ -487,7 +487,7 @@ $local_username = $_SESSION['email']; // Obtener el email del usuario desde la s
                 white-space: normal;
             }
 
-            .admin-dashboard #Suscriptions .expired-trial-users-table thead {
+            .admin-dashboard .mobile-user-card-table thead {
                 position: absolute;
                 width: 1px;
                 height: 1px;
@@ -496,14 +496,14 @@ $local_username = $_SESSION['email']; // Obtener el email del usuario desde la s
                 white-space: nowrap;
             }
 
-            .admin-dashboard #Suscriptions .expired-trial-users-table tbody,
-            .admin-dashboard #Suscriptions .expired-trial-users-table tbody tr,
-            .admin-dashboard #Suscriptions .expired-trial-users-table tbody td {
+            .admin-dashboard .mobile-user-card-table tbody,
+            .admin-dashboard .mobile-user-card-table tbody tr,
+            .admin-dashboard .mobile-user-card-table tbody td {
                 display: block;
                 width: 100%;
             }
 
-            .admin-dashboard #Suscriptions .expired-trial-users-table tbody tr {
+            .admin-dashboard .mobile-user-card-table tbody tr {
                 display: block !important;
                 margin-bottom: 12px;
                 overflow: hidden;
@@ -512,11 +512,11 @@ $local_username = $_SESSION['email']; // Obtener el email del usuario desde la s
                 background: #fff;
             }
 
-            .admin-dashboard #Suscriptions .expired-trial-users-table tbody tr[style*="display: none"] {
+            .admin-dashboard .mobile-user-card-table tbody tr[style*="display: none"] {
                 display: none !important;
             }
 
-            .admin-dashboard #Suscriptions .expired-trial-users-table tbody td {
+            .admin-dashboard .mobile-user-card-table tbody td {
                 padding: 10px 12px;
                 border-bottom: 1px solid #eee;
                 text-align: left !important;
@@ -524,7 +524,7 @@ $local_username = $_SESSION['email']; // Obtener el email del usuario desde la s
                 word-break: break-word;
             }
 
-            .admin-dashboard #Suscriptions .expired-trial-users-table tbody td::before {
+            .admin-dashboard .mobile-user-card-table tbody td::before {
                 display: block;
                 margin-bottom: 4px;
                 content: attr(data-label);
@@ -533,7 +533,7 @@ $local_username = $_SESSION['email']; // Obtener el email del usuario desde la s
                 line-height: 1.3;
             }
 
-            .admin-dashboard #Suscriptions .expired-trial-users-table tbody td:last-child {
+            .admin-dashboard .mobile-user-card-table tbody td:last-child {
                 border-bottom: 0;
             }
         }
@@ -723,7 +723,7 @@ $local_username = $_SESSION['email']; // Obtener el email del usuario desde la s
                                 <center style="width: 90%;"><?php include("searchvisits.php") ?></center> <!-- Incluir el buscador -->
                             </div>
                                 <!-- Aquí va la tabla que listará los resultados -->
-                                <table  id="inactiveUsersTable" border="1" cellpadding="5" cellspacing="0" class="user-table">
+                                <table id="inactiveUsersTable" border="1" cellpadding="5" cellspacing="0" class="user-table mobile-user-card-table">
                                     <thead>
                                         <tr>
                                             <th>Nombre</th>
@@ -745,17 +745,18 @@ $local_username = $_SESSION['email']; // Obtener el email del usuario desde la s
                                         if ($result->num_rows > 0) {
                                             while($row = $result->fetch_assoc()) {
                                                 echo "<tr>";
-                                                echo "<td>" . $row['name'] . "</td>";
-                                                echo "<td>" . $row['lastname'] . "</td>";
-                                                echo "<td><a href='mailto:" . $row['username'] . "'>" . $row["username"] . "</a></td>";                                                
-                                                echo "<td>" . $row['lastlogindate'] . "</td>";
-                                                echo "<td>" . $row['linksquantity'] . "</td>"; 
-                                                echo "<td>" . $row['suscriptionkind'] . "</td>";
-                                                echo '<td><a href="editnodepagotrial.php?id=' . $row['id'] . '" class="btn btn-secondary"><i class="fas fa-marker"></i></a></td>';
+                                                $username = htmlspecialchars((string) $row['username'], ENT_QUOTES, 'UTF-8');
+                                                echo "<td data-admin-mobile-label='Nombre'>" . htmlspecialchars((string) $row['name'], ENT_QUOTES, 'UTF-8') . "</td>";
+                                                echo "<td data-admin-mobile-label='Apellido'>" . htmlspecialchars((string) $row['lastname'], ENT_QUOTES, 'UTF-8') . "</td>";
+                                                echo "<td data-admin-mobile-label='Usuario'><a href='mailto:" . $username . "'>" . $username . "</a></td>";
+                                                echo "<td data-admin-mobile-label='Último Ingreso a la Plataforma'>" . htmlspecialchars((string) $row['lastlogindate'], ENT_QUOTES, 'UTF-8') . "</td>";
+                                                echo "<td data-admin-mobile-label='Cantidad Links Guardados'>" . (int) $row['linksquantity'] . "</td>";
+                                                echo "<td data-admin-mobile-label='Tipo de Suscripción'>" . htmlspecialchars((string) $row['suscriptionkind'], ENT_QUOTES, 'UTF-8') . "</td>";
+                                                echo '<td data-admin-mobile-label="Modificar"><a href="editnodepagotrial.php?id=' . (int) $row['id'] . '" class="btn btn-secondary"><i class="fas fa-marker"></i><span class="visually-hidden">Modificar</span></a></td>';
                                                 echo "</tr>";
                                             }
                                         } else {
-                                            echo "<tr><td colspan='6'>No se encontraron resultados</td></tr>";
+                                            echo "<tr><td colspan='7'>No se encontraron resultados</td></tr>";
                                         }
                                         ?>
                                     </tbody>
@@ -782,7 +783,7 @@ $local_username = $_SESSION['email']; // Obtener el email del usuario desde la s
                                                 <br>
                                                 <center style="width: 90%;"><?php include("searchvisits.php") ?></center> <!-- Incluir el buscador -->
                                     </div> 
-                                        <table id="inactiveUsersTable" border="1" cellpadding="5" cellspacing="0" class="user-table expired-trial-users-table">
+                                        <table id="inactiveUsersTable" border="1" cellpadding="5" cellspacing="0" class="user-table expired-trial-users-table mobile-user-card-table">
                                                 <thead>
                                                     <tr>
                                                         <th>Nombre</th>
