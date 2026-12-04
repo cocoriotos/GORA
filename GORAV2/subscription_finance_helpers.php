@@ -1,5 +1,135 @@
 <?php
 
+function financeSalesCodePart(string $value): string
+{
+    $ascii = function_exists('iconv') ? iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $value) : false;
+    if ($ascii === false) {
+        $ascii = strtr($value, [
+            'À' => 'A', 'Á' => 'A', 'Â' => 'A', 'Ã' => 'A', 'Ä' => 'A', 'Å' => 'A',
+            'à' => 'a', 'á' => 'a', 'â' => 'a', 'ã' => 'a', 'ä' => 'a', 'å' => 'a',
+            'È' => 'E', 'É' => 'E', 'Ê' => 'E', 'Ë' => 'E',
+            'è' => 'e', 'é' => 'e', 'ê' => 'e', 'ë' => 'e',
+            'Ì' => 'I', 'Í' => 'I', 'Î' => 'I', 'Ï' => 'I',
+            'ì' => 'i', 'í' => 'i', 'î' => 'i', 'ï' => 'i',
+            'Ò' => 'O', 'Ó' => 'O', 'Ô' => 'O', 'Õ' => 'O', 'Ö' => 'O',
+            'ò' => 'o', 'ó' => 'o', 'ô' => 'o', 'õ' => 'o', 'ö' => 'o',
+            'Ù' => 'U', 'Ú' => 'U', 'Û' => 'U', 'Ü' => 'U',
+            'ù' => 'u', 'ú' => 'u', 'û' => 'u', 'ü' => 'u',
+            'Ç' => 'C', 'ç' => 'c', 'Ñ' => 'N', 'ñ' => 'n',
+        ]);
+    }
+    $letters = strtoupper((string) preg_replace('/[^A-Za-z]/', '', $ascii));
+    if (strlen($letters) < 3) {
+        throw new InvalidArgumentException('El nombre y el apellido deben tener al menos tres letras para generar el código.');
+    }
+
+    return substr($letters, 0, 3);
+}
+
+function financeSellerPhoneE164(mysqli $conn, string $countryCode, string $phone): string
+{
+    $countryCode = strtoupper(trim($countryCode));
+    if (!preg_match('/\A[A-Z]{2}\z/', $countryCode)) {
+        throw new InvalidArgumentException('Seleccione un país válido.');
+    }
+
+    $countryStmt = $conn->prepare(
+        'SELECT dialing_code FROM gora_countries WHERE country_code = ? LIMIT 1'
+    );
+    $countryStmt->bind_param('s', $countryCode);
+    $countryStmt->execute();
+    $country = $countryStmt->get_result()->fetch_assoc();
+    $countryStmt->close();
+    if (!$country || !preg_match('/\A[1-9][0-9]{0,3}\z/', (string) $country['dialing_code'])) {
+        throw new InvalidArgumentException('Seleccione un país válido.');
+    }
+
+    $phone = trim($phone);
+    $dialingCode = (string) $country['dialing_code'];
+    if (!preg_match('/\A[0-9]{1,15}\z/', $phone)
+        || strlen($dialingCode) + strlen($phone) > 15) {
+        throw new InvalidArgumentException('El número telefónico no es válido para el país seleccionado.');
+    }
+
+    return '+' . $dialingCode . $phone;
+}
+
+function financeCreateSeller(
+    mysqli $conn,
+    string $firstName,
+    string $lastName,
+    string $documentNumber,
+    string $email,
+    string $phone,
+    string $createdBy
+): string {
+    $firstName = trim($firstName);
+    $lastName = trim($lastName);
+    $documentNumber = trim($documentNumber);
+    $email = trim($email);
+
+    if ($firstName === '' || $lastName === '' || strlen($firstName) > 100 || strlen($lastName) > 100) {
+        throw new InvalidArgumentException('Ingrese un nombre y apellido válidos (máximo 100 caracteres cada uno).');
+    }
+    if (!preg_match('/\A[0-9]{4,50}\z/', $documentNumber)) {
+        throw new InvalidArgumentException('Ingrese el número de identificación completo, con al menos cuatro dígitos.');
+    }
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 254) {
+        throw new InvalidArgumentException('Ingrese una dirección de correo electrónico válida.');
+    }
+    if (!preg_match('/\A\+[1-9][0-9]{7,14}\z/', $phone)) {
+        throw new InvalidArgumentException('El número telefónico no es válido para el país seleccionado.');
+    }
+
+    $duplicateStmt = $conn->prepare(
+        'SELECT seller_id FROM gora_finance_sellers
+         WHERE document_number = ? OR email = ? LIMIT 1'
+    );
+    $duplicateStmt->bind_param('ss', $documentNumber, $email);
+    $duplicateStmt->execute();
+    $duplicateStmt->store_result();
+    $duplicateExists = $duplicateStmt->num_rows > 0;
+    $duplicateStmt->close();
+    if ($duplicateExists) {
+        throw new InvalidArgumentException('El número de identificación o el correo ya está registrado para otro vendedor.');
+    }
+
+    $documentLast4 = substr($documentNumber, -4);
+    $salesCode = financeSalesCodePart($firstName)
+        . financeSalesCodePart($lastName)
+        . $documentLast4;
+    $codeStmt = $conn->prepare('SELECT seller_id FROM gora_finance_sellers WHERE sales_code = ? LIMIT 1');
+    $codeStmt->bind_param('s', $salesCode);
+    $codeStmt->execute();
+    $codeStmt->store_result();
+    $codeExists = $codeStmt->num_rows > 0;
+    $codeStmt->close();
+    if ($codeExists) {
+        throw new InvalidArgumentException('El código generado ya existe. Verifique que el vendedor no esté registrado.');
+    }
+
+    $stmt = $conn->prepare(
+        'INSERT INTO gora_finance_sellers
+            (first_name, last_name, document_number, document_last4, sales_code, email, phone, created_by)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+    );
+    $stmt->bind_param(
+        'ssssssss',
+        $firstName,
+        $lastName,
+        $documentNumber,
+        $documentLast4,
+        $salesCode,
+        $email,
+        $phone,
+        $createdBy
+    );
+    $stmt->execute();
+    $stmt->close();
+
+    return $salesCode;
+}
+
 function financeAmountFromInput(string $input): array
 {
     if (!preg_match('/^\d{1,11}(?:\.\d{1,2})?$/D', $input)) {
