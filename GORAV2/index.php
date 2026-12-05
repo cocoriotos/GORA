@@ -180,6 +180,27 @@
       flex-basis: 64px;
     }
   }
+  #seller-program {
+    background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+  }
+  #seller-program .seller-program-card {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: clamp(28px, 5vw, 56px);
+    border: 1px solid var(--acborder);
+    border-radius: 20px;
+    background: radial-gradient(circle at top right, rgba(45, 107, 228, .14), transparent 45%), var(--bg3);
+    text-align: center;
+  }
+  #seller-program .s-sub {
+    max-width: 680px;
+    margin: 0 auto 20px;
+  }
+  #seller-program .seller-program-note {
+    margin: 0 0 28px;
+    color: var(--t3);
+    font-size: .88rem;
+  }
 </style>
 </head>
 <body>
@@ -503,6 +524,17 @@
   </div>
 </section>
 
+<!-- SELLER PROGRAM -->
+<section id="seller-program">
+  <div class="seller-program-card reveal">
+    <div class="s-tag" data-i18n="seller_program_tag">Modalidad para vendedores</div>
+    <h2 class="s-title" data-i18n="seller_program_title">Comparte GORA con tu propio código promocional</h2>
+    <p class="s-sub" data-i18n="seller_program_description">Regístrate como vendedor para generar tu código personal y compártelo con personas que quieran comenzar a usar GORA.</p>
+    <p class="seller-program-note" data-i18n="seller_program_note">El registro está abierto y no necesitas tener una cuenta en la aplicación.</p>
+    <a href="seller_registration.php" class="btn btn-primary btn-lg" data-i18n="seller_program_cta">Registrarme como vendedor</a>
+  </div>
+</section>
+
 <!-- CTA -->
 <section id="cta">
   <div class="trial-badge" data-i18n="cta_badge">✦ Sin tarjeta de crédito · Sin compromisos</div>
@@ -577,6 +609,11 @@ pt:{nav_features:"Recursos",nav_how:"Como Funciona",nav_pricing:"Preços",nav_re
 
 T.es.f_contact="Contáctenos";T.en.f_contact="Contact Us";T.pt.f_contact="Contate-nos";
 T.es.f_sellers="Registro de vendedores";T.en.f_sellers="Seller registration";T.pt.f_sellers="Cadastro de vendedores";
+T.es.seller_program_tag="Modalidad para vendedores";T.en.seller_program_tag="Seller program";T.pt.seller_program_tag="Programa para vendedores";
+T.es.seller_program_title="Comparte GORA con tu propio código promocional";T.en.seller_program_title="Share GORA with your own promotional code";T.pt.seller_program_title="Compartilhe o GORA com seu próprio código promocional";
+T.es.seller_program_description="Regístrate como vendedor para generar tu código personal y compártelo con personas que quieran comenzar a usar GORA.";T.en.seller_program_description="Register as a seller to get your own code and share it with people who want to start using GORA.";T.pt.seller_program_description="Cadastre-se como vendedor para gerar seu código pessoal e compartilhá-lo com quem deseja começar a usar o GORA.";
+T.es.seller_program_note="El registro está abierto y no necesitas tener una cuenta en la aplicación.";T.en.seller_program_note="Seller registration is open to everyone; you do not need an app account.";T.pt.seller_program_note="O cadastro está aberto e você não precisa ter uma conta no aplicativo.";
+T.es.seller_program_cta="Registrarme como vendedor";T.en.seller_program_cta="Register as a seller";T.pt.seller_program_cta="Cadastrar-me como vendedor";
 T.es.nav_share="Compartir";T.en.nav_share="Share";T.pt.nav_share="Compartilhar";
 T.es.share_text="Conoce GORA, tu biblioteca digital inteligente.";T.en.share_text="Discover GORA, your intelligent digital library.";T.pt.share_text="Conheça o GORA, sua biblioteca digital inteligente.";
 T.es.share_copied="Enlace copiado. Ya puedes compartirlo.";T.en.share_copied="Link copied. You can now share it.";T.pt.share_copied="Link copiado. Agora você pode compartilhá-lo.";

@@ -106,111 +106,104 @@ function sellerRegistrationEscape($value): string
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Registro de vendedores | GORA</title>
     <link rel="icon" href="GORA.ico" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="style_sheet_auth.css?v=20261116">
+    <script src="tab-context.js?v=20261029-1" defer></script>
     <style>
-        * { box-sizing: border-box; }
-        body {
-            min-height: 100vh;
-            margin: 0;
-            padding: 24px;
-            display: grid;
-            place-items: center;
-            background: #f3f6f9;
-            color: #172b3a;
-            font: 16px/1.5 Arial, sans-serif;
+        .seller-registration-container { max-width: 520px; }
+        .seller-registration-container .login-header { margin-bottom: 20px; }
+        .seller-registration-intro { margin-top: 12px; color: var(--t2); font-size: .95rem; }
+        .seller-registration-container .input-group { margin-bottom: 12px; }
+        .seller-registration-container .captcha-image { margin: 4px auto; }
+        .seller-registration-notice {
+            margin-bottom: 18px;
+            padding: 12px 14px;
+            border: 1px solid rgba(75, 124, 247, .35);
+            border-radius: 14px;
+            background: rgba(75, 124, 247, .12);
+            color: var(--t1);
         }
-        main {
-            width: min(100%, 560px);
-            padding: 28px;
-            border: 1px solid #dfe7ed;
-            border-radius: 16px;
-            background: #fff;
-            box-shadow: 0 8px 26px rgba(3, 38, 66, .08);
+        .seller-registration-notice.warning,
+        .seller-registration-notice.error {
+            border-color: rgba(255, 126, 126, .35);
+            background: rgba(150, 35, 48, .18);
+            color: #ffd9dc;
         }
-        h1 { margin: 0 0 8px; color: #032642; font-size: 1.7rem; }
-        p { color: #526676; }
-        form { display: grid; gap: 14px; }
-        label { display: grid; gap: 5px; font-weight: 600; }
-        input, select {
-            width: 100%;
-            min-height: 44px;
-            padding: 10px 12px;
-            border: 1px solid #c9d4de;
-            border-radius: 8px;
-            background: #fff;
-            color: #172b3a;
-            font: inherit;
-        }
-        button {
-            min-height: 46px;
-            border: 0;
-            border-radius: 8px;
-            background: #0f766e;
-            color: #fff;
-            font: inherit;
+        .seller-registration-code {
+            display: block;
+            margin-top: 5px;
+            color: var(--accent-h);
+            font-size: 1.15rem;
             font-weight: 700;
-            cursor: pointer;
         }
-        button:hover { background: #115e59; }
-        .notice { margin: 0 0 16px; padding: 12px; border-radius: 8px; }
-        .success { background: #e8f7ef; color: #155d36; }
-        .warning, .error { background: #fff0ef; color: #8a1f17; }
-        .code { display: block; margin-top: 6px; font-size: 1.3rem; font-weight: 700; }
-        .captcha { width: 160px; height: 50px; border: 1px solid #dfe7ed; }
-        .back-link { display: inline-block; margin-top: 20px; color: #032642; }
-        @media (max-width: 480px) { body { padding: 14px; } main { padding: 20px; } }
+        .seller-registration-cancel {
+            display: block;
+            margin-top: 12px;
+            text-align: center;
+            text-decoration: none;
+        }
     </style>
 </head>
 <body>
-<main>
-    <h1>Registro de vendedores</h1>
-    <p>Complete sus datos para generar su código promocional de GORA.</p>
+<div class="login-container seller-registration-container">
+    <div class="login-header">
+        <img src="GORA.ico" alt="GORA Logo" class="logo">
+        <h1>Registro de vendedores</h1>
+        <?php include __DIR__ . '/social_links.php'; ?>
+        <p class="seller-registration-intro">Complete sus datos para generar su código promocional de GORA.</p>
+    </div>
 
     <?php if (is_array($notice)): ?>
-        <div class="notice <?php echo sellerRegistrationEscape($notice['type'] ?? 'success'); ?>" role="status">
+        <div class="seller-registration-notice <?php echo sellerRegistrationEscape($notice['type'] ?? 'success'); ?>" role="status">
             <?php echo sellerRegistrationEscape($notice['message'] ?? ''); ?>
             <?php if (!empty($notice['sales_code'])): ?>
-                <span class="code"><?php echo sellerRegistrationEscape($notice['sales_code']); ?></span>
+                <span class="seller-registration-code"><?php echo sellerRegistrationEscape($notice['sales_code']); ?></span>
             <?php endif; ?>
         </div>
     <?php endif; ?>
     <?php if ($errorMessage !== ''): ?>
-        <div class="notice error" role="alert"><?php echo sellerRegistrationEscape($errorMessage); ?></div>
+        <div class="seller-registration-notice error" role="alert"><?php echo sellerRegistrationEscape($errorMessage); ?></div>
     <?php endif; ?>
 
     <form method="post" autocomplete="on">
         <input type="hidden" name="csrf_token" value="<?php echo sellerRegistrationEscape($csrfToken); ?>">
-        <label>Nombre
-            <input name="first_name" maxlength="100" autocomplete="given-name" required>
-        </label>
-        <label>Apellido
-            <input name="last_name" maxlength="100" autocomplete="family-name" required>
-        </label>
-        <label>Número de documento
-            <input name="document_number" inputmode="numeric" pattern="[0-9]{4,50}" maxlength="50" autocomplete="off" required>
-        </label>
-        <label>Correo electrónico
-            <input type="email" name="email" maxlength="254" autocomplete="email" required>
-        </label>
-        <label>País
-            <select name="country_code" required>
-                <option value="">Seleccione su país</option>
+        <div class="input-group">
+            <i class="fas fa-user" aria-hidden="true"></i>
+            <input name="first_name" maxlength="100" autocomplete="given-name" placeholder="Nombre" aria-label="Nombre" required>
+        </div>
+        <div class="input-group">
+            <i class="fas fa-user" aria-hidden="true"></i>
+            <input name="last_name" maxlength="100" autocomplete="family-name" placeholder="Apellido" aria-label="Apellido" required>
+        </div>
+        <div class="input-group">
+            <i class="fas fa-id-card" aria-hidden="true"></i>
+            <input name="document_number" inputmode="numeric" pattern="[0-9]{4,50}" maxlength="50" autocomplete="off" placeholder="Número de documento" aria-label="Número de documento" required>
+        </div>
+        <div class="input-group">
+            <i class="fas fa-envelope" aria-hidden="true"></i>
+            <input type="email" name="email" maxlength="254" autocomplete="email" placeholder="Correo electrónico" aria-label="Correo electrónico" required>
+        </div>
+        <div class="input-group">
+            <i class="fas fa-globe" aria-hidden="true"></i>
+            <select name="country_code" aria-label="País" required>
+                <option value="" selected disabled>País</option>
                 <?php foreach ($countries as $country): ?>
                     <option value="<?php echo sellerRegistrationEscape($country['country_code']); ?>">
                         <?php echo sellerRegistrationEscape($country['country_name_es'] . ' (+' . $country['dialing_code'] . ')'); ?>
                     </option>
                 <?php endforeach; ?>
             </select>
-        </label>
-        <label>Número telefónico (sin código de país)
-            <input type="tel" name="phone" inputmode="numeric" pattern="[0-9]{1,15}" maxlength="15" autocomplete="tel-national" required>
-        </label>
-        <label for="captcha">Verificación de seguridad</label>
-        <img class="captcha" src="captcha.php" alt="CAPTCHA">
-        <input id="captcha" name="captcha" autocomplete="off" required>
-        <button type="submit">Registrarme y generar código</button>
+        </div>
+        <div class="input-group">
+            <i class="fas fa-phone" aria-hidden="true"></i>
+            <input type="tel" name="phone" inputmode="numeric" pattern="[0-9]{1,15}" maxlength="15" autocomplete="tel-national" placeholder="Número sin código de país" aria-label="Número sin código de país" required>
+        </div>
+        <img class="captcha-image" src="captcha.php" alt="CAPTCHA">
+        <input type="text" name="captcha" placeholder="Ingrese el CAPTCHA" aria-label="Ingrese el CAPTCHA" autocomplete="off" required>
+        <button class="btn-login" type="submit">Registrarme y generar código</button>
     </form>
 
-    <a class="back-link" href="index.php">Volver a GORA</a>
-</main>
+    <a class="btn-login seller-registration-cancel" href="index.php">Volver a GORA</a>
+</div>
 </body>
 </html>
