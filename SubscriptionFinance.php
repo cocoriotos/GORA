@@ -45,32 +45,6 @@ function financeEscape($value): string
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 }
 
-function financeSalesCodePart(string $value): string
-{
-    $ascii = function_exists('iconv') ? iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $value) : false;
-    if ($ascii === false) {
-        $ascii = strtr($value, [
-            'À' => 'A', 'Á' => 'A', 'Â' => 'A', 'Ã' => 'A', 'Ä' => 'A', 'Å' => 'A',
-            'à' => 'a', 'á' => 'a', 'â' => 'a', 'ã' => 'a', 'ä' => 'a', 'å' => 'a',
-            'È' => 'E', 'É' => 'E', 'Ê' => 'E', 'Ë' => 'E',
-            'è' => 'e', 'é' => 'e', 'ê' => 'e', 'ë' => 'e',
-            'Ì' => 'I', 'Í' => 'I', 'Î' => 'I', 'Ï' => 'I',
-            'ì' => 'i', 'í' => 'i', 'î' => 'i', 'ï' => 'i',
-            'Ò' => 'O', 'Ó' => 'O', 'Ô' => 'O', 'Õ' => 'O', 'Ö' => 'O',
-            'ò' => 'o', 'ó' => 'o', 'ô' => 'o', 'õ' => 'o', 'ö' => 'o',
-            'Ù' => 'U', 'Ú' => 'U', 'Û' => 'U', 'Ü' => 'U',
-            'ù' => 'u', 'ú' => 'u', 'û' => 'u', 'ü' => 'u',
-            'Ç' => 'C', 'ç' => 'c', 'Ñ' => 'N', 'ñ' => 'n',
-        ]);
-    }
-    $letters = strtoupper((string) preg_replace('/[^A-Za-z]/', '', $ascii));
-    if (strlen($letters) < 3) {
-        throw new InvalidArgumentException('El nombre y el apellido deben tener al menos tres letras para generar el código.');
-    }
-
-    return substr($letters, 0, 3);
-}
-
 function financeNormalizeBeneficiaryFilter(string $filter): string
 {
     $filter = trim($filter);
@@ -135,45 +109,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $firstName = trim((string) ($_POST['first_name'] ?? ''));
             $lastName = trim((string) ($_POST['last_name'] ?? ''));
             $documentNumber = trim((string) ($_POST['document_number'] ?? ''));
-            if ($firstName === '' || $lastName === '' || strlen($firstName) > 100 || strlen($lastName) > 100) {
-                throw new InvalidArgumentException('Ingrese un nombre y apellido válidos (máximo 100 caracteres cada uno).');
-            }
-            if (!preg_match('/^\d{4,50}$/D', $documentNumber)) {
-                throw new InvalidArgumentException('Ingrese el número de identificación completo, con al menos cuatro dígitos.');
-            }
-
-            $documentStmt = $conn->prepare('SELECT seller_id FROM gora_finance_sellers WHERE document_number = ? LIMIT 1');
-            $documentStmt->bind_param('s', $documentNumber);
-            $documentStmt->execute();
-            $documentStmt->store_result();
-            $documentExists = $documentStmt->num_rows > 0;
-            $documentStmt->close();
-            if ($documentExists) {
-                throw new InvalidArgumentException('El número de identificación ya está registrado para otro vendedor.');
-            }
-
-            $documentLast4 = substr($documentNumber, -4);
-            $salesCode = financeSalesCodePart($firstName)
-                . financeSalesCodePart($lastName)
-                . $documentLast4;
-            $codeStmt = $conn->prepare('SELECT seller_id FROM gora_finance_sellers WHERE sales_code = ? LIMIT 1');
-            $codeStmt->bind_param('s', $salesCode);
-            $codeStmt->execute();
-            $codeStmt->store_result();
-            $codeExists = $codeStmt->num_rows > 0;
-            $codeStmt->close();
-            if ($codeExists) {
-                throw new InvalidArgumentException('El código generado ya existe. Verifique que el vendedor no esté registrado.');
-            }
-
-            $stmt = $conn->prepare(
-                'INSERT INTO gora_finance_sellers
-                    (first_name, last_name, document_number, document_last4, sales_code, created_by)
-                 VALUES (?, ?, ?, ?, ?, ?)'
+            $email = trim((string) ($_POST['email'] ?? ''));
+            $countryCode = (string) ($_POST['country_code'] ?? '');
+            $phone = financeSellerPhoneE164($conn, $countryCode, (string) ($_POST['phone'] ?? ''));
+            $salesCode = financeCreateSeller(
+                $conn,
+                $firstName,
+                $lastName,
+                $documentNumber,
+                $email,
+                $phone,
+                $adminEmail
             );
-            $stmt->bind_param('ssssss', $firstName, $lastName, $documentNumber, $documentLast4, $salesCode, $adminEmail);
-            $stmt->execute();
-            $stmt->close();
 
             $_SESSION['subscription_finance_flash'] = ['type' => 'success', 'message' => 'Vendedor registrado. Código: ' . $salesCode];
             financeRedirect($postedMonth, $postedUser, 'sellers', $postedBeneficiary, $postedAllocationStatus);
@@ -400,7 +347,7 @@ $userResult->free();
 
 $sellers = [];
 $sellerResult = $conn->query(
-    'SELECT seller_id, first_name, last_name, document_last4, sales_code, active
+    'SELECT seller_id, first_name, last_name, document_last4, sales_code, email, phone, active
      FROM gora_finance_sellers
      ORDER BY active DESC, last_name, first_name'
 );
@@ -408,6 +355,18 @@ while ($row = $sellerResult->fetch_assoc()) {
     $sellers[] = $row;
 }
 $sellerResult->free();
+
+$sellerCountriesResult = $conn->query(
+    'SELECT country_code, dialing_code, country_name_es
+     FROM gora_countries
+     ORDER BY country_name_es'
+);
+if (!$sellerCountriesResult) {
+    error_log('Unable to load seller registration countries: ' . $conn->error);
+    throw new RuntimeException('No fue posible cargar los países para el registro de vendedores.');
+}
+$sellerCountries = $sellerCountriesResult->fetch_all(MYSQLI_ASSOC);
+$sellerCountriesResult->free();
 
 $allocationFilterSql = '1 = 1';
 switch ($selectedBeneficiary) {
@@ -696,6 +655,18 @@ $statusLabels = ['pending' => 'Pendiente', 'paid' => 'Pagado', 'not_applicable' 
                 <label><span data-finance-i18n="first_name">Nombre</span><input name="first_name" maxlength="100" required></label>
                 <label><span data-finance-i18n="last_name">Apellido</span><input name="last_name" maxlength="100" required></label>
                 <label><span data-finance-i18n="document_number">Número de identificación completo</span><input name="document_number" inputmode="numeric" pattern="[0-9]{4,50}" maxlength="50" autocomplete="off" required></label>
+                <label><span data-finance-i18n="email">Correo electrónico</span><input type="email" name="email" maxlength="254" autocomplete="email" required></label>
+                <label><span data-finance-i18n="country">País</span>
+                    <select name="country_code" required>
+                        <option value="" data-finance-i18n="select_country">Seleccione país</option>
+                        <?php foreach ($sellerCountries as $country): ?>
+                            <option value="<?php echo financeEscape($country['country_code']); ?>">
+                                <?php echo financeEscape($country['country_name_es'] . ' (+' . $country['dialing_code'] . ')'); ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </label>
+                <label><span data-finance-i18n="phone">Número telefónico</span><input type="tel" name="phone" inputmode="numeric" pattern="[0-9]{1,15}" maxlength="15" autocomplete="tel-national" required></label>
                 <button class="finance-button" type="submit"><i class="fa-solid fa-user-plus"></i> <span data-finance-i18n="register_seller">Registrar vendedor</span></button>
             </form>
 
@@ -705,16 +676,20 @@ $statusLabels = ['pending' => 'Pendiente', 'paid' => 'Pagado', 'not_applicable' 
                         <th data-finance-i18n="seller">Vendedor</th>
                         <th data-finance-i18n="sales_code">Código de ventas</th>
                         <th data-finance-i18n="document_last4_short">Doc. (4 últimos)</th>
+                        <th data-finance-i18n="email">Correo electrónico</th>
+                        <th data-finance-i18n="phone">Número telefónico</th>
                         <th data-finance-i18n="seller_status">Estado</th>
                     </tr></thead>
                     <tbody>
                     <?php if (!$sellers): ?>
-                        <tr><td class="finance-empty" colspan="4" data-finance-i18n="no_sellers">Aún no hay vendedores registrados.</td></tr>
+                        <tr><td class="finance-empty" colspan="6" data-finance-i18n="no_sellers">Aún no hay vendedores registrados.</td></tr>
                     <?php else: foreach ($sellers as $seller): ?>
                         <tr>
                             <td><?php echo financeEscape($seller['first_name'] . ' ' . $seller['last_name']); ?></td>
                             <td><?php echo financeEscape($seller['sales_code']); ?></td>
                             <td><?php echo financeEscape($seller['document_last4']); ?></td>
+                            <td><?php echo financeEscape($seller['email'] ?? ''); ?></td>
+                            <td><?php echo financeEscape($seller['phone'] ?? ''); ?></td>
                             <td data-finance-i18n="<?php echo (int) $seller['active'] === 1 ? 'active' : 'inactive'; ?>"><?php echo (int) $seller['active'] === 1 ? 'Activo' : 'Inactivo'; ?></td>
                         </tr>
                     <?php endforeach; endif; ?>
@@ -940,7 +915,7 @@ const financeTranslations = {
     es: {
         page_title:'Control financiero de suscripciones',back_admin:'Volver a administración',
         seller_registration:'Registro de vendedores',seller_id_note:'Se registra el número de identificación completo; el código usa las tres primeras letras del nombre, las tres del apellido y los últimos cuatro dígitos.',
-        first_name:'Nombre',last_name:'Apellido',document_number:'Número de identificación completo',register_seller:'Registrar vendedor',
+        first_name:'Nombre',last_name:'Apellido',document_number:'Número de identificación completo',email:'Correo electrónico',country:'País',select_country:'Seleccione país',phone:'Número telefónico',register_seller:'Registrar vendedor',
         seller:'Vendedor',sales_code:'Código de ventas',document_last4_short:'Doc. (4 últimos)',seller_status:'Estado',no_sellers:'Aún no hay vendedores registrados.',
         active:'Activo',inactive:'Inactivo',register_subscription_payment:'Registro de pago de suscripción',user:'Usuario',select_user:'Seleccione usuario',
         package:'Paquete',select_package:'Seleccione paquete',quarterly:'Trimestral (90 días)',semiannual:'Semestral (185 días)',annual:'Anual (365 días)',
@@ -962,7 +937,7 @@ const financeTranslations = {
     en: {
         page_title:'Subscription financial control',back_admin:'Back to administration',
         seller_registration:'Seller registration',seller_id_note:'The full ID number is recorded; the code uses the first three letters of the first name, the first three of the last name, and the final four ID digits.',
-        first_name:'First name',last_name:'Last name',document_number:'Full identification number',register_seller:'Register seller',
+        first_name:'First name',last_name:'Last name',document_number:'Full identification number',email:'Email',country:'Country',select_country:'Select country',phone:'Phone number',register_seller:'Register seller',
         seller:'Seller',sales_code:'Sales code',document_last4_short:'ID (last 4)',seller_status:'Status',no_sellers:'No sellers registered yet.',
         active:'Active',inactive:'Inactive',register_subscription_payment:'Subscription payment registration',user:'User',select_user:'Select user',
         package:'Plan',select_package:'Select a plan',quarterly:'Quarterly (90 days)',semiannual:'Semiannual (185 days)',annual:'Annual (365 days)',
@@ -984,7 +959,7 @@ const financeTranslations = {
     pt: {
         page_title:'Controle financeiro de assinaturas',back_admin:'Voltar à administração',
         seller_registration:'Cadastro de vendedores',seller_id_note:'O número completo de identificação é registrado; o código usa as três primeiras letras do nome, as três do sobrenome e os últimos quatro dígitos.',
-        first_name:'Nome',last_name:'Sobrenome',document_number:'Número de identificação completo',register_seller:'Cadastrar vendedor',
+        first_name:'Nome',last_name:'Sobrenome',document_number:'Número de identificação completo',email:'Email',country:'País',select_country:'Selecione o país',phone:'Número telefônico',register_seller:'Cadastrar vendedor',
         seller:'Vendedor',sales_code:'Código de vendas',document_last4_short:'Doc. (últimos 4)',seller_status:'Status',no_sellers:'Ainda não há vendedores cadastrados.',
         active:'Ativo',inactive:'Inativo',register_subscription_payment:'Cadastro de pagamento da assinatura',user:'Usuário',select_user:'Selecione o usuário',
         package:'Plano',select_package:'Selecione um plano',quarterly:'Trimestral (90 dias)',semiannual:'Semestral (185 dias)',annual:'Anual (365 dias)',

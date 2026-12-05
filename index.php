@@ -183,6 +183,27 @@
       flex-basis: 64px;
     }
   }
+  #seller-program {
+    background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+  }
+  #seller-program .seller-program-card {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: clamp(28px, 5vw, 56px);
+    border: 1px solid var(--acborder);
+    border-radius: 20px;
+    background: radial-gradient(circle at top right, rgba(45, 107, 228, .14), transparent 45%), var(--bg3);
+    text-align: center;
+  }
+  #seller-program .s-sub {
+    max-width: 680px;
+    margin: 0 auto 20px;
+  }
+  #seller-program .seller-program-note {
+    margin: 0 0 28px;
+    color: var(--t3);
+    font-size: .88rem;
+  }
 </style>
 </head>
 <body>
@@ -249,6 +270,7 @@
   <a href="#features" onclick="toggleMenu()" data-i18n="nav_features">Características</a>
   <a href="#how" onclick="toggleMenu()" data-i18n="nav_how">Cómo Funciona</a>
   <a href="#pricing" onclick="toggleMenu()" data-i18n="nav_pricing">Precios</a>
+  <a href="#seller-program" onclick="toggleMenu()" data-i18n="nav_sellers">Vendedores</a>
   <a href="#testi" onclick="toggleMenu()" data-i18n="nav_reviews">Testimonios</a>
   <a href="https://wa.me/573117592209" target="_blank" rel="noopener" onclick="toggleMenu()" style="display:flex;align-items:center;gap:7px;" data-i18n="nav_support">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M20.52 3.449C18.24 1.245 15.24 0 12.045 0 5.463 0 .104 5.334.101 11.893c0 2.096.549 4.14 1.595 5.945L0 24l6.335-1.652c1.746.943 3.71 1.444 5.71 1.445h.006c6.585 0 11.946-5.336 11.949-11.896.001-3.176-1.24-6.165-3.48-8.448z" fill="#25D366"/></svg>
@@ -277,6 +299,7 @@
     <div class="hero-ctas fu fu4">
       <a href="https://solicionespro.com/requestaccessfinal.php" target="_blank" rel="noopener" class="btn btn-primary btn-lg" data-i18n="hero_cta1">Comenzar Gratis — 30 días ›</a>
       <a href="#video" class="btn-outline-lg" data-i18n="hero_cta2">Ver Demo</a>
+      <a href="#seller-program" class="btn btn-ghost" data-i18n="hero_seller_cta">Ser vendedor</a>
     </div>
     <div class="hero-stats fu fu4">
       <div class="stat"><span class="stat-num">30</span><span class="stat-lbl" data-i18n="stat1">días gratis</span></div>
@@ -491,6 +514,20 @@
   <p style="text-align:center;margin-top:28px;font-size:.82rem;color:var(--t3);" data-i18n="price_note">Todos los planes incluyen 30 días de prueba gratuita. Sin tarjeta de crédito.</p>
 </section>
 
+<!-- SELLER PROGRAM -->
+<section id="seller-program">
+  <div class="seller-program-card reveal">
+    <div class="s-tag" data-i18n="seller_program_tag">Programa para vendedores</div>
+    <h2 class="s-title" data-i18n="seller_program_title">Recibe el 10% por cada suscripción pagada de tus referidos</h2>
+    <p class="s-sub" data-i18n="seller_program_description">Comparte tu código promocional personal y obtén una bonificación equivalente al 10% del valor de cada suscripción pagada por las personas que referiste.</p>
+    <p class="seller-program-note" data-i18n="seller_program_note">Para asociar la suscripción a ti, tu referido debe ingresar tu código promocional al registrarse. No necesitas tener una cuenta de GORA para registrarte como vendedor.</p>
+    <div class="cta-btns">
+      <a href="seller_registration.php" class="btn btn-primary btn-lg" data-i18n="seller_program_cta">Registrarme como vendedor</a>
+      <a href="https://wa.me/573117592209" target="_blank" rel="noopener" class="btn-outline-lg" data-i18n="seller_program_support">¿Dudas? Escríbenos por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
 <!-- TESTIMONIALS -->
 <section id="testi">
   <div class="tc">
@@ -541,6 +578,7 @@
         <li><a href="#how" data-i18n="nav_how">Cómo Funciona</a></li>
         <li><a href="#pricing" data-i18n="nav_pricing">Precios</a></li>
         <li><a href="https://solicionespro.com/requestaccessfinal.php" target="_blank" rel="noopener" data-i18n="f_trial">Prueba Gratis</a></li>
+        <li><a href="seller_registration.php" data-i18n="f_sellers">Registro de vendedores</a></li>
       </ul>
     </div>
     <div>
@@ -578,6 +616,15 @@ en:{nav_features:"Features",nav_how:"How It Works",nav_pricing:"Pricing",nav_rev
 pt:{nav_features:"Recursos",nav_how:"Como Funciona",nav_pricing:"Preços",nav_reviews:"Depoimentos",nav_support:"Suporte",nav_login:"Entrar",nav_cta:"Teste Grátis",nav_cta_free:"Começar Grátis — 30 dias",hero_badge:"✦ Sua biblioteca digital pessoal",hero_title_1:"Salve, Organize",hero_title_2:"e Encontre",hero_title_3:" qualquer link",hero_title_4:" instantaneamente",hero_sub:"Quantos links perdidos você tem agora? GORA centraliza todos os seus conteúdos favoritos da internet em um só lugar, com busca instantânea e acesso de qualquer dispositivo.",hero_cta1:"Começar Grátis — 30 dias ›",hero_cta2:"Ver Demo",stat1:"dias grátis",stat2:"links salvos",stat3:"para encontrar algo",mock_cats:"Categorias",mock_all:"Todos",mock_tech:"Tecnologia",mock_design:"Design",mock_courses:"Cursos",mock_search:"Buscar nos meus links...",mock_link1:"Tutorial completo de React 2024",mock_link2:"10 habilidades mais demandadas em 2025",mock_link3:"Modelo de plano de projeto",prob_tag:"O problema",prob_title:"Quantos links você perdeu até agora?",prob_sub:"Informações valiosas estão em todo lugar: favoritos do navegador, chats do WhatsApp, e-mails, notas... e quando você precisa, não encontra.",pain1:"Links salvos em favoritos que você nunca mais encontra",pain2:"Vídeos enviados no WhatsApp perdidos entre milhares de mensagens",pain3:"Horas procurando um artigo que você leu há meses",pain4:"Pastas do Drive, notas, e-mails e abas abertas sem ordem",sol_title:"GORA resolve tudo",sol_desc:"Um único lugar para salvar qualquer link da internet. Categorizado, pesquisável e acessível de qualquer dispositivo.",sol_f1:"Salve links do YouTube, LinkedIn, Drive ou qualquer URL pública",sol_f2:"Categorias e subcategorias personalizadas por você",sol_f3:"Busca inteligente com palavras-chave incompletas",sol_f4:"Links privados e públicos, tudo em um só lugar",sol_f5:"Acesso rápido de qualquer dispositivo",feat_tag:"Recursos",feat_title:"Tudo que você precisa para organizar seu conhecimento",feat_sub:"GORA foi desenvolvido para que salvar e encontrar conteúdo seja simples, rápido e sem fricção.",f1_title:"Organização Inteligente",f1_desc:"Crie categorias e subcategorias totalmente personalizadas para classificar seus conteúdos exatamente como você precisa.",f2_title:"Busca Instantânea",f2_desc:"Encontre qualquer link simplesmente digitando palavras-chave. Funciona mesmo que você não lembre o título exato.",f3_title:"Multiplataforma",f3_desc:"Compatível com YouTube, LinkedIn, Google Drive, sites, blogs, repositórios e qualquer URL pública ou privada.",f4_title:"Links Privados",f4_desc:"Salve também conteúdo privado ou interno com segurança. Sua biblioteca é sua.",f5_title:"Acesso De Qualquer Lugar",f5_desc:"Acesse seus links do computador, tablet ou celular. Sua biblioteca sempre disponível onde você estiver.",f6_title:"Acesso Direto ao Conteúdo",f6_desc:"Um clique e você vai direto ao conteúdo. Sem etapas intermediárias.",how_tag:"Como Funciona",how_title:"Em 3 passos simples",how_sub:"Começar a organizar sua vida digital é mais fácil do que você imagina.",step1_title:"Cadastre-se Grátis",step1_desc:"Crie sua conta em segundos e comece seu período de avaliação gratuita de 30 dias. Sem cartão de crédito.",step2_title:"Crie suas Categorias",step2_desc:"Defina as categorias que melhor se adaptam à sua vida: trabalho, estudo, entretenimento, receitas... o que precisar.",step3_title:"Salve e Encontre",step3_desc:"Cole seus links, atribua uma categoria e use-os quando precisar com a busca inteligente.",video_tag:"Demo",video_title:"Veja em ação",video_sub:"Em menos de 3 minutos você verá exatamente como o GORA pode mudar a forma como você gerencia suas informações.",video_caption:"Tem perguntas? <a href='https://wa.me/573117592209' target='_blank' rel='noopener' style='color:var(--accent);text-decoration:none;'>Fale conosco pelo WhatsApp</a> e te ajudamos.",price_tag:"Preços",price_title:"Simples, transparente, acessível",price_sub:"Comece grátis por 30 dias. Depois escolha o plano que mais te convém.",plan1_name:"Trimestral",plan1_per:"COP · a cada 3 meses",plan1_usd:"≈ USD $5 / trimestre",plan2_name:"Semestral",plan2_per:"COP · a cada 6 meses",plan2_usd:"≈ USD $10 / semestre · Economize 17%",plan3_name:"Anual",plan3_per:"COP · por ano completo",plan3_usd:"≈ USD $15 / ano · Melhor custo-benefício",plan3_badge:"Mais popular",pfeat1:"Links ilimitados",pfeat2:"Categorias personalizadas",pfeat3:"Busca inteligente",pfeat4:"Acesso de qualquer dispositivo",pfeat5:"Tutoriais e suporte prioritário",pfeat6:"Acesso antecipado a novos recursos",plan_btn:"Começar ›",price_note:"Todos os planos incluem 30 dias de avaliação gratuita. Sem cartão de crédito.",testi_tag:"Depoimentos",testi_title:"O que nossos usuários dizem",testi_sub:"Pessoas reais que transformaram como gerenciam seu conteúdo digital.",t1_text:"Se você não quer enlouquecer com tantos links salvos por todo lado, este app ajuda a organizá-los e encontrá-los quando precisar. O buscador é incrível.",t2_text:"Permite salvar os links das páginas importantes de forma organizada e segura. Uma ferramenta que uso todos os dias.",t3_text:"Uma biblioteca digital pessoal e fácil de usar. A função de busca é essencial para qualquer pessoa que lida com grande volume de conteúdo digital.",t4_text:"Muito prático para organizar tantos links da internet, especialmente para encontrá-los de forma ágil e personalizada. Recomendo muito.",t_user:"Usuária GORA",t_user2:"Usuário GORA",cta_badge:"✦ Sem cartão de crédito · Sem compromisso",cta_title:"Pare de perder links.<br>Comece hoje, grátis.",cta_sub:"30 dias para explorar todo o GORA sem restrições. Seu conhecimento merece um lar melhor.",cta_btn1:"Criar minha conta grátis ›",cta_btn2:"Falar com suporte",f_tag:"Sua biblioteca digital inteligente. Centralize, organize e acesse todos os seus conteúdos em um só lugar.",f_product:"Produto",f_support:"Suporte",f_follow:"Siga-nos",f_trial:"Teste Grátis",f_tutorials:"Tutoriais",f_whatsapp:"WhatsApp",f_terms:"Termos e Condições",f_rights:"Todos os direitos reservados."}};
 
 T.es.f_contact="Contáctenos";T.en.f_contact="Contact Us";T.pt.f_contact="Contate-nos";
+T.es.f_sellers="Registro de vendedores";T.en.f_sellers="Seller registration";T.pt.f_sellers="Cadastro de vendedores";
+T.es.nav_sellers="Vendedores";T.en.nav_sellers="Sellers";T.pt.nav_sellers="Vendedores";
+T.es.hero_seller_cta="Ser vendedor";T.en.hero_seller_cta="Become a seller";T.pt.hero_seller_cta="Seja vendedor";
+T.es.seller_program_tag="Programa para vendedores";T.en.seller_program_tag="Seller program";T.pt.seller_program_tag="Programa para vendedores";
+T.es.seller_program_title="Recibe el 10% por cada suscripción pagada de tus referidos";T.en.seller_program_title="Earn 10% on every paid subscription from your referrals";T.pt.seller_program_title="Receba 10% por cada assinatura paga de seus indicados";
+T.es.seller_program_description="Comparte tu código promocional personal y obtén una bonificación equivalente al 10% del valor de cada suscripción pagada por las personas que referiste.";T.en.seller_program_description="Share your personal promo code and earn a bonus equal to 10% of the value of each paid subscription from people you refer.";T.pt.seller_program_description="Compartilhe seu código promocional pessoal e receba uma bonificação equivalente a 10% do valor de cada assinatura paga por pessoas que você indicou.";
+T.es.seller_program_note="Para asociar la suscripción a ti, tu referido debe ingresar tu código promocional al registrarse. No necesitas tener una cuenta de GORA para registrarte como vendedor.";T.en.seller_program_note="For the subscription to be attributed to you, your referral must enter your promo code when signing up. You do not need a GORA account to register as a seller.";T.pt.seller_program_note="Para associar a assinatura a você, seu indicado deve informar seu código promocional ao se cadastrar. Você não precisa ter uma conta GORA para se cadastrar como vendedor.";
+T.es.seller_program_cta="Registrarme como vendedor";T.en.seller_program_cta="Register as a seller";T.pt.seller_program_cta="Cadastrar-me como vendedor";
+T.es.seller_program_support="¿Dudas? Escríbenos por WhatsApp";T.en.seller_program_support="Questions? Contact us on WhatsApp";T.pt.seller_program_support="Dúvidas? Fale conosco pelo WhatsApp";
 T.es.nav_share="Compartir";T.en.nav_share="Share";T.pt.nav_share="Compartilhar";
 T.es.share_text="Conoce GORA, tu biblioteca digital inteligente.";T.en.share_text="Discover GORA, your intelligent digital library.";T.pt.share_text="Conheça o GORA, sua biblioteca digital inteligente.";
 T.es.share_copied="Enlace copiado. Ya puedes compartirlo.";T.en.share_copied="Link copied. You can now share it.";T.pt.share_copied="Link copiado. Agora você pode compartilhá-lo.";
