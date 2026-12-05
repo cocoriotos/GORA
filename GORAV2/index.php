@@ -267,6 +267,7 @@
   <a href="#features" onclick="toggleMenu()" data-i18n="nav_features">Características</a>
   <a href="#how" onclick="toggleMenu()" data-i18n="nav_how">Cómo Funciona</a>
   <a href="#pricing" onclick="toggleMenu()" data-i18n="nav_pricing">Precios</a>
+  <a href="#seller-program" onclick="toggleMenu()" data-i18n="nav_sellers">Vendedores</a>
   <a href="#testi" onclick="toggleMenu()" data-i18n="nav_reviews">Testimonios</a>
   <a href="https://wa.me/573117592209" target="_blank" rel="noopener" onclick="toggleMenu()" style="display:flex;align-items:center;gap:7px;" data-i18n="nav_support">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M20.52 3.449C18.24 1.245 15.24 0 12.045 0 5.463 0 .104 5.334.101 11.893c0 2.096.549 4.14 1.595 5.945L0 24l6.335-1.652c1.746.943 3.71 1.444 5.71 1.445h.006c6.585 0 11.946-5.336 11.949-11.896.001-3.176-1.24-6.165-3.48-8.448z" fill="#25D366"/></svg>
@@ -295,6 +296,7 @@
     <div class="hero-ctas fu fu4">
       <a href="https://solicionespro.com/GORAV2/requestaccessfinal.php" target="_blank" rel="noopener" class="btn btn-primary btn-lg" data-i18n="hero_cta1">Comenzar Gratis — 30 días ›</a>
       <a href="#video" class="btn-outline-lg" data-i18n="hero_cta2">Ver Demo</a>
+      <a href="#seller-program" class="btn btn-ghost" data-i18n="hero_seller_cta">Ser vendedor</a>
     </div>
     <div class="hero-stats fu fu4">
       <div class="stat"><span class="stat-num">30</span><span class="stat-lbl" data-i18n="stat1">días gratis</span></div>
@@ -509,6 +511,20 @@
   <p style="text-align:center;margin-top:28px;font-size:.82rem;color:var(--t3);" data-i18n="price_note">Todos los planes incluyen 30 días de prueba gratuita. Sin tarjeta de crédito.</p>
 </section>
 
+<!-- SELLER PROGRAM -->
+<section id="seller-program">
+  <div class="seller-program-card reveal">
+    <div class="s-tag" data-i18n="seller_program_tag">Programa para vendedores</div>
+    <h2 class="s-title" data-i18n="seller_program_title">Recibe el 10% por cada suscripción pagada de tus referidos</h2>
+    <p class="s-sub" data-i18n="seller_program_description">Comparte tu código promocional personal y obtén una bonificación equivalente al 10% del valor de cada suscripción pagada por las personas que referiste.</p>
+    <p class="seller-program-note" data-i18n="seller_program_note">Para asociar la suscripción a ti, tu referido debe ingresar tu código promocional al registrarse. No necesitas tener una cuenta de GORA para registrarte como vendedor.</p>
+    <div class="cta-btns">
+      <a href="seller_registration.php" class="btn btn-primary btn-lg" data-i18n="seller_program_cta">Registrarme como vendedor</a>
+      <a href="https://wa.me/573117592209" target="_blank" rel="noopener" class="btn-outline-lg" data-i18n="seller_program_support">¿Dudas? Escríbenos por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
 <!-- TESTIMONIALS -->
 <section id="testi">
   <div class="tc">
@@ -521,17 +537,6 @@
     <div class="t-card reveal"><div class="t-q">"</div><div class="t-stars">★★★★★</div><p class="t-text" data-i18n="t2_text">Permite guardar de forma ordenada y segura los links de acceso de las páginas importantes. Una herramienta que uso todos los días.</p><div class="t-author"><div class="t-avatar">MJ</div><div><div class="t-name">María José Ospino</div><div class="t-handle" data-i18n="t_user">Usuaria GORA</div></div></div></div>
     <div class="t-card reveal"><div class="t-q">"</div><div class="t-stars">★★★★★</div><p class="t-text" data-i18n="t3_text">Una biblioteca digital personal y fácil de usar. La función de búsqueda es imprescindible para cualquier persona que maneje un volumen considerable de contenidos digitales.</p><div class="t-author"><div class="t-avatar">CZ</div><div><div class="t-name">Carol Zambrano</div><div class="t-handle" data-i18n="t_user">Usuaria GORA</div></div></div></div>
     <div class="t-card reveal"><div class="t-q">"</div><div class="t-stars">★★★★★</div><p class="t-text" data-i18n="t4_text">Muy práctica para organizar tantos enlaces de internet, especialmente para buscarlos de una manera ágil y personalizada. La recomiendo ampliamente.</p><div class="t-author"><div class="t-avatar">OA</div><div><div class="t-name">Oscar Ariza</div><div class="t-handle" data-i18n="t_user2">Usuario GORA</div></div></div></div>
-  </div>
-</section>
-
-<!-- SELLER PROGRAM -->
-<section id="seller-program">
-  <div class="seller-program-card reveal">
-    <div class="s-tag" data-i18n="seller_program_tag">Modalidad para vendedores</div>
-    <h2 class="s-title" data-i18n="seller_program_title">Comparte GORA con tu propio código promocional</h2>
-    <p class="s-sub" data-i18n="seller_program_description">Regístrate como vendedor para generar tu código personal y compártelo con personas que quieran comenzar a usar GORA.</p>
-    <p class="seller-program-note" data-i18n="seller_program_note">El registro está abierto y no necesitas tener una cuenta en la aplicación.</p>
-    <a href="seller_registration.php" class="btn btn-primary btn-lg" data-i18n="seller_program_cta">Registrarme como vendedor</a>
   </div>
 </section>
 
@@ -609,11 +614,14 @@ pt:{nav_features:"Recursos",nav_how:"Como Funciona",nav_pricing:"Preços",nav_re
 
 T.es.f_contact="Contáctenos";T.en.f_contact="Contact Us";T.pt.f_contact="Contate-nos";
 T.es.f_sellers="Registro de vendedores";T.en.f_sellers="Seller registration";T.pt.f_sellers="Cadastro de vendedores";
-T.es.seller_program_tag="Modalidad para vendedores";T.en.seller_program_tag="Seller program";T.pt.seller_program_tag="Programa para vendedores";
-T.es.seller_program_title="Comparte GORA con tu propio código promocional";T.en.seller_program_title="Share GORA with your own promotional code";T.pt.seller_program_title="Compartilhe o GORA com seu próprio código promocional";
-T.es.seller_program_description="Regístrate como vendedor para generar tu código personal y compártelo con personas que quieran comenzar a usar GORA.";T.en.seller_program_description="Register as a seller to get your own code and share it with people who want to start using GORA.";T.pt.seller_program_description="Cadastre-se como vendedor para gerar seu código pessoal e compartilhá-lo com quem deseja começar a usar o GORA.";
-T.es.seller_program_note="El registro está abierto y no necesitas tener una cuenta en la aplicación.";T.en.seller_program_note="Seller registration is open to everyone; you do not need an app account.";T.pt.seller_program_note="O cadastro está aberto e você não precisa ter uma conta no aplicativo.";
+T.es.nav_sellers="Vendedores";T.en.nav_sellers="Sellers";T.pt.nav_sellers="Vendedores";
+T.es.hero_seller_cta="Ser vendedor";T.en.hero_seller_cta="Become a seller";T.pt.hero_seller_cta="Seja vendedor";
+T.es.seller_program_tag="Programa para vendedores";T.en.seller_program_tag="Seller program";T.pt.seller_program_tag="Programa para vendedores";
+T.es.seller_program_title="Recibe el 10% por cada suscripción pagada de tus referidos";T.en.seller_program_title="Earn 10% on every paid subscription from your referrals";T.pt.seller_program_title="Receba 10% por cada assinatura paga de seus indicados";
+T.es.seller_program_description="Comparte tu código promocional personal y obtén una bonificación equivalente al 10% del valor de cada suscripción pagada por las personas que referiste.";T.en.seller_program_description="Share your personal promo code and earn a bonus equal to 10% of the value of each paid subscription from people you refer.";T.pt.seller_program_description="Compartilhe seu código promocional pessoal e receba uma bonificação equivalente a 10% do valor de cada assinatura paga por pessoas que você indicou.";
+T.es.seller_program_note="Para asociar la suscripción a ti, tu referido debe ingresar tu código promocional al registrarse. No necesitas tener una cuenta de GORA para registrarte como vendedor.";T.en.seller_program_note="For the subscription to be attributed to you, your referral must enter your promo code when signing up. You do not need a GORA account to register as a seller.";T.pt.seller_program_note="Para associar a assinatura a você, seu indicado deve informar seu código promocional ao se cadastrar. Você não precisa ter uma conta GORA para se cadastrar como vendedor.";
 T.es.seller_program_cta="Registrarme como vendedor";T.en.seller_program_cta="Register as a seller";T.pt.seller_program_cta="Cadastrar-me como vendedor";
+T.es.seller_program_support="¿Dudas? Escríbenos por WhatsApp";T.en.seller_program_support="Questions? Contact us on WhatsApp";T.pt.seller_program_support="Dúvidas? Fale conosco pelo WhatsApp";
 T.es.nav_share="Compartir";T.en.nav_share="Share";T.pt.nav_share="Compartilhar";
 T.es.share_text="Conoce GORA, tu biblioteca digital inteligente.";T.en.share_text="Discover GORA, your intelligent digital library.";T.pt.share_text="Conheça o GORA, sua biblioteca digital inteligente.";
 T.es.share_copied="Enlace copiado. Ya puedes compartirlo.";T.en.share_copied="Link copied. You can now share it.";T.pt.share_copied="Link copiado. Agora você pode compartilhá-lo.";
