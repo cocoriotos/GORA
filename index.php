@@ -719,7 +719,6 @@ function chooseLanguage(lang){
   const savedLanguage=localStorage.getItem('smartshelfLang');
   if(sessionStorage.getItem('goraIndexLanguageSelected')==='true'){
     setLang(T[savedLanguage]?savedLanguage:'es');
-    openVideoPopup();
   }else{
     if(T[savedLanguage])setLang(savedLanguage);
     document.getElementById('language-selection').hidden=false;
