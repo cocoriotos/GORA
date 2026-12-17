@@ -78,6 +78,40 @@
     background: rgba(0, 0, 0, .82);
   }
   #video-popup[hidden] { display: none; }
+  #language-selection {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, .88);
+  }
+  #language-selection[hidden] { display: none; }
+  .language-dialog {
+    width: min(440px, 100%);
+    padding: 28px;
+    border: 1px solid var(--b2);
+    border-radius: 14px;
+    background: var(--bg2);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, .65);
+    text-align: center;
+  }
+  .language-dialog h2 { margin-bottom: 10px; }
+  .language-dialog p { margin: 0 0 22px; color: var(--t2); }
+  .language-choices { display: flex; justify-content: center; gap: 10px; }
+  .language-choice {
+    border: 1px solid var(--b2);
+    border-radius: 8px;
+    padding: 10px 18px;
+    color: var(--t1);
+    background: var(--bg3);
+    font: inherit;
+    cursor: pointer;
+  }
+  .language-choice:hover,
+  .language-choice:focus-visible { border-color: var(--accent); }
   .video-popup-dialog {
     width: min(900px, 100%);
     overflow: hidden;
@@ -105,12 +139,13 @@
   }
   .video-popup-close:hover { background: var(--bg4); }
   .video-popup-frame { position: relative; aspect-ratio: 16 / 9; }
-  .video-popup-frame iframe {
+  .video-popup-frame video {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     border: 0;
+    background: #000;
   }
   .share-status {
     position: fixed;
@@ -208,15 +243,29 @@
 </head>
 <body>
 
-<div id="video-popup" role="dialog" aria-modal="true" aria-labelledby="video-popup-title">
+<div id="language-selection" role="dialog" aria-modal="true" aria-labelledby="language-selection-title" hidden>
+  <div class="language-dialog">
+    <h2 id="language-selection-title" data-i18n="language_prompt_title">Elige tu idioma</h2>
+    <p data-i18n="language_prompt_description">Selecciona el idioma de la página y del video de presentación.</p>
+    <div class="language-choices">
+      <button class="language-choice" type="button" onclick="chooseLanguage('es')">Español</button>
+      <button class="language-choice" type="button" onclick="chooseLanguage('en')">English</button>
+      <button class="language-choice" type="button" onclick="chooseLanguage('pt')">Português</button>
+    </div>
+  </div>
+</div>
+
+<div id="video-popup" role="dialog" aria-modal="true" aria-labelledby="video-popup-title" hidden>
   <div class="video-popup-dialog">
     <div class="video-popup-header">
-      <span class="video-popup-title" id="video-popup-title">GORA Demo</span>
+      <span class="video-popup-title" id="video-popup-title" data-i18n="video_popup_title">GORA Demo</span>
       <button class="video-popup-close" id="video-popup-sound" type="button" onclick="playVideoPopupWithSound()" data-i18n="video_popup_sound">Reproducir con sonido</button>
       <button class="video-popup-close" type="button" onclick="closeVideoPopup()" data-i18n="video_popup_close">Cerrar video</button>
     </div>
     <div class="video-popup-frame">
-      <iframe id="video-popup-player" src="https://www.youtube.com/embed/qEt4bgTXqYc?autoplay=1&amp;enablejsapi=1&amp;controls=1&amp;rel=0&amp;modestbranding=1&amp;playsinline=1" title="GORA Demo" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      <video id="video-popup-player" controls autoplay muted playsinline>
+        <source src="" type="video/mp4"/>
+      </video>
     </div>
   </div>
 </div>
@@ -429,7 +478,9 @@
 
   <!-- Contenedor de Video -->
   <div class="video-wrap reveal">
-    <iframe loading="lazy" src="https://www.youtube.com/embed/qEt4bgTXqYc?rel=0&amp;modestbranding=1" title="GORA Demo" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    <video id="landing-demo-video" controls playsinline preload="metadata">
+      <source src="" type="video/mp4"/>
+    </video>
   </div>
 
 <!-- Reproductor de Audio -->
@@ -632,22 +683,57 @@ T.es.share_failed="No fue posible copiar el enlace. Inténtalo de nuevo.";T.en.s
 T.es.plan_trial_name="Prueba Gratis";T.en.plan_trial_name="Free Trial";T.pt.plan_trial_name="Teste Grátis";
 T.es.plan_trial_per="COP · 30 días";T.en.plan_trial_per="COP · 30 days";T.pt.plan_trial_per="COP · 30 dias";
 T.es.plan_trial_note="Sin tarjeta de crédito";T.en.plan_trial_note="No credit card required";T.pt.plan_trial_note="Sem cartão de crédito";
+T.es.page_title="GORA — Tu Biblioteca Digital Inteligente";T.en.page_title="GORA — Your Intelligent Digital Library";T.pt.page_title="GORA — Sua Biblioteca Digital Inteligente";
+T.es.language_prompt_title="Elige tu idioma";T.en.language_prompt_title="Choose your language";T.pt.language_prompt_title="Escolha seu idioma";
+T.es.language_prompt_description="Selecciona el idioma de la página y del video de presentación.";T.en.language_prompt_description="Choose the language for the page and its introduction video.";T.pt.language_prompt_description="Escolha o idioma da página e do vídeo de apresentação.";
+T.es.video_popup_title="GORA Demo";T.en.video_popup_title="GORA Demo";T.pt.video_popup_title="Demonstração GORA";
 T.es.video_popup_close="Cerrar video";T.en.video_popup_close="Close video";T.pt.video_popup_close="Fechar vídeo";
 T.es.video_popup_sound="Reproducir con sonido";T.en.video_popup_sound="Play with sound";T.pt.video_popup_sound="Reproduzir com som";
-function setLang(lang){const d=T[lang];if(!d)return;localStorage.setItem('smartshelfLang', lang);document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n');if(d[k]!==undefined)el.innerHTML=d[k];});document.querySelectorAll('.lb').forEach(b=>{b.classList.toggle('on',b.textContent.trim()===lang.toUpperCase());});document.documentElement.lang=lang;}
-(function(){const initialLang = localStorage.getItem('smartshelfLang') || 'es';setLang(initialLang);})();
+const languageVideos={es:'GORALATAM.mp4',en:'GORA__Tu_Biblioteca_Digital_EN.mp4',pt:'GORA__Tu_Biblioteca_Digital_PT.mp4'};
+function setLang(lang){
+  const d=T[lang];
+  if(!d)return;
+  localStorage.setItem('smartshelfLang',lang);
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n');if(d[k]!==undefined)el.innerHTML=d[k];});
+  document.querySelectorAll('.lb').forEach(b=>{b.classList.toggle('on',b.textContent.trim()===lang.toUpperCase());});
+  document.documentElement.lang=lang;
+  document.title=d.page_title;
+  document.querySelectorAll('#video-popup-player source, #landing-demo-video source').forEach(source=>{source.src=languageVideos[lang];});
+  document.querySelectorAll('#video-popup-player, #landing-demo-video').forEach(video=>video.load());
+}
+function openVideoPopup(){
+  const popup=document.getElementById('video-popup');
+  popup.hidden=false;
+  document.body.style.overflow='hidden';
+  const playback=document.getElementById('video-popup-player').play();
+  if(playback)playback.catch(()=>{document.getElementById('video-popup-sound').hidden=false;});
+}
+function chooseLanguage(lang){
+  if(!T[lang])return;
+  setLang(lang);
+  sessionStorage.setItem('goraIndexLanguageSelected','true');
+  document.getElementById('language-selection').hidden=true;
+  openVideoPopup();
+}
+(function(){
+  const savedLanguage=localStorage.getItem('smartshelfLang');
+  if(sessionStorage.getItem('goraIndexLanguageSelected')==='true'){
+    setLang(T[savedLanguage]?savedLanguage:'es');
+    openVideoPopup();
+  }else{
+    if(T[savedLanguage])setLang(savedLanguage);
+    document.getElementById('language-selection').hidden=false;
+    document.body.style.overflow='hidden';
+    document.querySelector('.language-choice').focus();
+  }
+})();
 function toggleMenu(){document.getElementById('mobNav').classList.toggle('open');}
 let shareStatusTimeout;
 function showShareStatus(key){const language=T[document.documentElement.lang]||T.es;const status=document.getElementById('share-status');status.textContent=language[key];status.hidden=false;window.clearTimeout(shareStatusTimeout);shareStatusTimeout=window.setTimeout(()=>{status.hidden=true;},4000);}
 async function copyShareLink(url){if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(url);return;}const field=document.createElement('textarea');field.value=url;field.setAttribute('readonly','');field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();const copied=document.execCommand('copy');field.remove();if(!copied)throw new Error('Clipboard copy was rejected');}
 async function shareIndex(){const language=T[document.documentElement.lang]||T.es;const shareData={title:document.title,text:language.share_text,url:'https://solicionespro.com/index.php'};if(navigator.share){try{await navigator.share(shareData);return;}catch(error){if(error.name==='AbortError')return;}}try{await copyShareLink(shareData.url);showShareStatus('share_copied');}catch(error){showShareStatus('share_failed');}}
-document.body.style.overflow='hidden';
-function closeVideoPopup(){const popup=document.getElementById('video-popup');popup.hidden=true;popup.querySelector('iframe').src='about:blank';document.body.style.overflow='';}
-let videoPopupPlayer;
-let videoPopupSoundRequested=false;
-function playVideoPopupWithSound(){videoPopupSoundRequested=true;if(videoPopupPlayer){videoPopupPlayer.unMute();videoPopupPlayer.setVolume(100);videoPopupPlayer.playVideo();}}
-window.onYouTubeIframeAPIReady=function(){videoPopupPlayer=new YT.Player('video-popup-player',{events:{onReady:function(event){event.target.unMute();event.target.setVolume(100);if(videoPopupSoundRequested)event.target.playVideo();},onStateChange:function(event){if(event.data===YT.PlayerState.PLAYING)document.getElementById('video-popup-sound').hidden=true;},onAutoplayBlocked:function(){document.getElementById('video-popup-sound').hidden=false;}}});};
-const youtubeIframeApi=document.createElement('script');youtubeIframeApi.src='https://www.youtube.com/iframe_api';document.head.appendChild(youtubeIframeApi);
+function closeVideoPopup(){const popup=document.getElementById('video-popup');popup.hidden=true;const video=document.getElementById('video-popup-player');video.pause();video.currentTime=0;document.body.style.overflow='';}
+function playVideoPopupWithSound(){const video=document.getElementById('video-popup-player');video.muted=false;const playback=video.play();if(playback)playback.then(()=>{document.getElementById('video-popup-sound').hidden=true;}).catch(()=>{document.getElementById('video-popup-sound').hidden=false;});}
 document.getElementById('video-popup').addEventListener('click',event=>{if(event.target.id==='video-popup')closeVideoPopup();});
 document.addEventListener('keydown',event=>{if(event.key==='Escape')closeVideoPopup();});
 const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.1});
