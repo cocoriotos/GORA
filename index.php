@@ -469,10 +469,10 @@
   <!-- Contenedor de Imágenes Lado a Lado -->
   <div class="images-comparison reveal" style="display: flex; gap: 16px; justify-content: center; align-items: center; flex-wrap: wrap; margin-bottom: 24px;">
     <div class="img-box" style="flex: 1; min-width: 280px; max-width: 500px;">
-      <img src="GORABefore.png" alt="GORA Antes" style="width: 100%; height: auto; border-radius: 8px; display: block;" />
+      <img id="landing-before-image" src="GORABefore.png" alt="GORA Antes" style="width: 100%; height: auto; border-radius: 8px; display: block;" />
     </div>
     <div class="img-box" style="flex: 1; min-width: 280px; max-width: 500px;">
-      <img src="GORAAfter.png" alt="GORA Después" style="width: 100%; height: auto; border-radius: 8px; display: block;" />
+      <img id="landing-after-image" src="GORAAfter.png" alt="GORA Después" style="width: 100%; height: auto; border-radius: 8px; display: block;" />
     </div>
   </div>
 
@@ -691,6 +691,11 @@ T.es.video_popup_close="Cerrar video";T.en.video_popup_close="Close video";T.pt.
 T.es.video_popup_sound="Reproducir con sonido";T.en.video_popup_sound="Play with sound";T.pt.video_popup_sound="Reproduzir com som";
 const languageVideos={es:'GORALATAM.mp4',en:'GORA__Tu_Biblioteca_Digital_EN.mp4',pt:'GORA__Tu_Biblioteca_Digital_PT.mp4'};
 const languagePodcasts={es:'GoraPodCast.mp3',en:'GoraPodCastEN.m4a',pt:'GoraPodCastPT.m4a'};
+const languageComparisonImages={
+  es:{before:'GORABefore.png',after:'GORAAfter.png',beforeAlt:'GORA Antes',afterAlt:'GORA Después'},
+  en:{before:'GORABefore_EN.png',after:'GORAAfter_EN.png',beforeAlt:'GORA Before',afterAlt:'GORA After'},
+  pt:{before:'GORABefore_PT.png',after:'GORAAfter_PT.png',beforeAlt:'GORA Antes',afterAlt:'GORA Depois'}
+};
 function setLang(lang){
   const d=T[lang];
   if(!d)return;
@@ -706,6 +711,13 @@ function setLang(lang){
   podcastSource.src=languagePodcasts[lang];
   podcastSource.type=lang==='es'?'audio/mpeg':'audio/mp4';
   podcast.load();
+  const comparisonImages=languageComparisonImages[lang];
+  const beforeImage=document.getElementById('landing-before-image');
+  beforeImage.src=comparisonImages.before;
+  beforeImage.alt=comparisonImages.beforeAlt;
+  const afterImage=document.getElementById('landing-after-image');
+  afterImage.src=comparisonImages.after;
+  afterImage.alt=comparisonImages.afterAlt;
 }
 function openVideoPopup(){
   const popup=document.getElementById('video-popup');
