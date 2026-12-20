@@ -745,10 +745,6 @@ $todayForPayment = goraSubscriptionToday()->format('Y-m-d');
                     <p> 3. Después de pagar, registra el pago en el formulario y adjunta obligatoriamente el comprobante en PDF o imagen. El acceso se activa cuando el administrador confirme el pago.</p>
                     <p> 4. Si tiene alguna duda, enviar correo al administrador: adm@solicionespro.com o WhatsApp: +57 311 7592209</p>
 				        </div>
-                <a href="https://wa.me/573117592209" target="_blank" class="whatsapp-fab">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
-        <span id="support-label">Soporte</span>
-    </a>
           </div>
           </center>
           <hr>

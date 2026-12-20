@@ -484,6 +484,7 @@ $statusLabels = ['pending' => 'Pendiente', 'paid' => 'Pagado', 'not_applicable' 
     <link rel="icon" href="GORA.ico" type="image/x-icon">
     <link rel="stylesheet" href="style_sheet_ops.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="whatsapp-support.js?v=1" defer></script>
     <script src="tab-context.js?v=20261029-1" defer></script>
     <script src="session-timeout.js?v=20261029-3" data-session-generation="<?php echo financeEscape($_SESSION['gora_session_generation'] ?? ''); ?>" data-account-email="<?php echo financeEscape($adminEmail); ?>" defer></script>
     <style>

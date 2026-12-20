@@ -485,8 +485,8 @@
 
 <!-- Reproductor de Audio -->
   <div class="audio-wrap reveal" style="margin-top: 20px; text-align: center;">
-    <audio controls style="width: 100%; max-width: 600px;"> 
-      <source src="/GoraPodCast.mp3" type="audio/mpeg">
+    <audio id="landing-podcast" controls style="width: 100%; max-width: 600px;">
+      <source src="" type="audio/mpeg">
       Tu navegador no soporta el reproductor de audio.
     </audio>
   </div>
@@ -690,6 +690,7 @@ T.es.video_popup_title="GORA Demo";T.en.video_popup_title="GORA Demo";T.pt.video
 T.es.video_popup_close="Cerrar video";T.en.video_popup_close="Close video";T.pt.video_popup_close="Fechar vídeo";
 T.es.video_popup_sound="Reproducir con sonido";T.en.video_popup_sound="Play with sound";T.pt.video_popup_sound="Reproduzir com som";
 const languageVideos={es:'GORALATAM.mp4',en:'GORA__Tu_Biblioteca_Digital_EN.mp4',pt:'GORA__Tu_Biblioteca_Digital_PT.mp4'};
+const languagePodcasts={es:'GoraPodCast.mp3',en:'GoraPodCastEN.m4a',pt:'GoraPodCastPT.m4a'};
 function setLang(lang){
   const d=T[lang];
   if(!d)return;
@@ -700,6 +701,11 @@ function setLang(lang){
   document.title=d.page_title;
   document.querySelectorAll('#video-popup-player source, #landing-demo-video source').forEach(source=>{source.src=languageVideos[lang];});
   document.querySelectorAll('#video-popup-player, #landing-demo-video').forEach(video=>video.load());
+  const podcast=document.getElementById('landing-podcast');
+  const podcastSource=podcast.querySelector('source');
+  podcastSource.src=languagePodcasts[lang];
+  podcastSource.type=lang==='es'?'audio/mpeg':'audio/mp4';
+  podcast.load();
 }
 function openVideoPopup(){
   const popup=document.getElementById('video-popup');
@@ -738,9 +744,6 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape')closeVideoPo
 const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.1});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
-<a href="https://wa.me/573117592209" target="_blank" 
-    style="position: fixed; bottom: 20px; right: 20px; background-color: #25D366; color: white; padding: 10px 20px; border-radius: 50px; font-size: 16px; text-decoration: none; display: flex; align-items: center;">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" width="35" height="35" style="margin-right: 10px;"></a>
     <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
 </body>
 </html>

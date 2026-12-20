@@ -4,5 +4,6 @@
 		  <script>
 			alert("Enlace Borrado");
 		  </script>
+		<script src="whatsapp-support.js?v=1" defer></script>
 	</head>
 </html>

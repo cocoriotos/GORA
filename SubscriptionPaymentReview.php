@@ -305,6 +305,7 @@ foreach ($sellerOptions as $sellerOption) {
     <title>Revisión de pagos de suscripción | GORA</title>
     <link rel="icon" href="GORA.ico" type="image/x-icon">
     <link rel="stylesheet" href="style_sheet_ops.css">
+    <script src="whatsapp-support.js?v=1" defer></script>
     <script src="tab-context.js?v=20261029-1" defer></script>
     <script src="session-timeout.js?v=20261029-3" data-session-generation="<?php echo subscriptionReviewEscape($_SESSION['gora_session_generation'] ?? ''); ?>" data-account-email="<?php echo subscriptionReviewEscape($adminEmail); ?>" defer></script>
     <style>
